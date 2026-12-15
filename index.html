@@ -78,7 +78,6 @@
       <!-- Colonna Destra (Foto Hero) -->
       <div class="lg:col-span-6">
         <div class="relative aspect-[4/4] bg-neutral-200 overflow-hidden">
-          <!-- Puoi sostituire questo link con una tua foto hero -->
           <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?q=80&w=1200&auto=format&fit=crop" alt="Maglia Vintage" class="w-full h-full object-cover" />
           <div class="absolute top-4 left-4 text-[10px] font-mono-tech text-white/90 tracking-widest uppercase">
             THE BEAUTIFUL GAME.
@@ -171,8 +170,7 @@
   </footer>
 
   <script>
-    // INSERISCI QUI I TUOI DATI SUPABASE
-    const SUPABASE_URL = 'https://haqifjdaaaaxfshpzfivk.supabase.co';
+    const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -187,7 +185,7 @@
         .order('created_at', { ascending: false });
 
       if (error) {
-        document.getElementById('contatore-testo').innerText = 'ERRORE DI CONNESSIONE AL DATABASE.';
+        document.getElementById('contatore-testo').innerText = 'ERRORE DI CONNESSIONE AL DATABASE: ' + error.message;
         return;
       }
 

@@ -86,9 +86,13 @@
           </div>
 
           <div>
-            <label class="block text-xs font-mono-tech uppercase mb-1">Foto Maglia * (ottimizzata in automatico)</label>
-            <input type="file" id="foto" accept="image/*" required class="w-full border border-neutral-300 px-3 py-2 text-sm bg-neutral-50" />
+            <label class="block text-xs font-mono-tech uppercase mb-1">Foto Maglia * (anche più foto insieme)</label>
+            <input type="file" id="foto" accept="image/*" multiple required onchange="mostraAnteprimaFoto(this)" class="w-full border border-neutral-300 px-3 py-2 text-sm bg-neutral-50" />
+            <p class="text-[11px] text-neutral-400 mt-1">La 1ª foto sarà la copertina principale; aggiungi retro ed etichetta.</p>
           </div>
+
+          <!-- Anteprima miniature selezionate -->
+          <div id="anteprima-foto" class="hidden sm:col-span-2 flex gap-2 overflow-x-auto py-1"></div>
 
           <div class="sm:col-span-2 pt-2">
             <button type="submit" id="btn-salva" class="w-full bg-[#1DB954] hover:bg-[#18a349] text-black font-mono-tech text-xs font-bold uppercase py-4 transition">
@@ -113,7 +117,27 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Comprime l'immagine da telefono prima dell'upload (max 1200px, JPEG 82%)
+    function mostraAnteprimaFoto(input) {
+      const box = document.getElementById('anteprima-foto');
+      box.innerHTML = '';
+      if (!input.files || input.files.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      Array.from(input.files).forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        box.innerHTML += `
+          <div class="relative shrink-0">
+            <img src="${url}" class="w-16 h-20 object-cover border border-neutral-300" />
+            <span class="absolute bottom-0 left-0 right-0 bg-black/75 text-white text-[9px] font-mono-tech text-center py-0.5">
+              ${index === 0 ? 'COVER' : '#' + (index + 1)}
+            </span>
+          </div>
+        `;
+      });
+    }
+
     function comprimiImmagine(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -182,24 +206,33 @@
       e.preventDefault();
       const btn = document.getElementById('btn-salva');
       const status = document.getElementById('status-msg');
+      const files = Array.from(document.getElementById('foto').files);
+
+      if (files.length === 0) return;
+
       btn.disabled = true;
-      status.innerText = 'Ottimizzazione foto e caricamento in corso...';
+      const urlsCaricati = [];
 
-      const fileOriginale = document.getElementById('foto').files[0];
-      const fileOttimizzato = await comprimiImmagine(fileOriginale);
-      const nomeFile = `${Date.now()}.jpg`;
+      for (let i = 0; i < files.length; i++) {
+        status.innerText = `Ottimizzazione e caricamento foto ${i + 1} di ${files.length}...`;
+        const fileOttimizzato = await comprimiImmagine(files[i]);
+        const nomeFile = `${Date.now()}_${i}.jpg`;
 
-      const { error: uploadErr } = await sb.storage.from('foto-maglie').upload(nomeFile, fileOttimizzato, {
-        contentType: 'image/jpeg'
-      });
+        const { error: uploadErr } = await sb.storage.from('foto-maglie').upload(nomeFile, fileOttimizzato, {
+          contentType: 'image/jpeg'
+        });
 
-      if (uploadErr) {
-        status.innerText = 'Errore upload foto: ' + uploadErr.message;
-        btn.disabled = false;
-        return;
+        if (uploadErr) {
+          status.innerText = `Errore upload foto ${i + 1}: ` + uploadErr.message;
+          btn.disabled = false;
+          return;
+        }
+
+        const { data: urlData } = sb.storage.from('foto-maglie').getPublicUrl(nomeFile);
+        urlsCaricati.push(urlData.publicUrl);
       }
 
-      const { data: urlData } = sb.storage.from('foto-maglie').getPublicUrl(nomeFile);
+      status.innerText = 'Salvataggio nel database...';
 
       const { error: dbErr } = await sb.from('maglie').insert([{
         titolo: document.getElementById('titolo').value,
@@ -208,7 +241,8 @@
         codice: document.getElementById('codice').value,
         descrizione: document.getElementById('descrizione').value,
         link_vinted: document.getElementById('link_vinted').value,
-        immagine_url: urlData.publicUrl,
+        immagine_url: urlsCaricati[0],
+        immagini: urlsCaricati,
         venduta: false
       }]);
 
@@ -216,8 +250,10 @@
       if (dbErr) {
         status.innerText = 'Errore salvataggio: ' + dbErr.message;
       } else {
-        status.innerText = 'Maglia pubblicata con successo!';
+        status.innerText = `Maglia pubblicata con successo (${urlsCaricati.length} foto)!`;
         e.target.reset();
+        document.getElementById('anteprima-foto').classList.add('hidden');
+        document.getElementById('anteprima-foto').innerHTML = '';
         caricaListaAdmin();
       }
     }
@@ -226,30 +262,32 @@
       const { data } = await sb.from('maglie').select('*').order('created_at', { ascending: false });
       const lista = data || [];
       
-      // Suggerisce in automatico il prossimo codice MDC / 00X
       const prossimoNumero = String(lista.length + 1).padStart(3, '0');
       document.getElementById('codice').value = `MDC / ${prossimoNumero}`;
 
       const container = document.getElementById('lista-admin');
-      container.innerHTML = lista.map(m => `
-        <div class="bg-white border border-neutral-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <img src="${m.immagine_url}" class="w-12 h-14 object-cover bg-neutral-100 shrink-0" />
-            <div>
-              <div class="font-bold text-sm leading-tight">${m.titolo} <span class="text-xs font-mono-tech text-neutral-400">(${m.taglia})</span></div>
-              <div class="text-xs text-neutral-500 mt-0.5">€${m.prezzo} — ${m.venduta ? '<span class="text-red-600 font-bold">VENDUTA</span>' : '<span class="text-green-600 font-bold">DISPONIBILE</span>'}</div>
+      container.innerHTML = lista.map(m => {
+        const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini.length : 1;
+        return `
+          <div class="bg-white border border-neutral-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${m.immagine_url}" class="w-12 h-14 object-cover bg-neutral-100 shrink-0" />
+              <div>
+                <div class="font-bold text-sm leading-tight">${m.titolo} <span class="text-xs font-mono-tech text-neutral-400">(${m.taglia})</span></div>
+                <div class="text-xs text-neutral-500 mt-0.5">€${m.prezzo} · ${numFoto} foto — ${m.venduta ? '<span class="text-red-600 font-bold">VENDUTA</span>' : '<span class="text-green-600 font-bold">DISPONIBILE</span>'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button onclick="toggleVenduta(${m.id}, ${!m.venduta})" class="px-3 py-1.5 border border-neutral-300 hover:border-black text-xs font-mono-tech">
+                ${m.venduta ? 'Segna Disponibile' : 'Segna Venduta'}
+              </button>
+              <button onclick="eliminaMaglia(${m.id})" class="px-3 py-1.5 bg-red-600 text-white text-xs font-mono-tech">
+                Elimina
+              </button>
             </div>
           </div>
-          <div class="flex items-center gap-2 self-end sm:self-center">
-            <button onclick="toggleVenduta(${m.id}, ${!m.venduta})" class="px-3 py-1.5 border border-neutral-300 hover:border-black text-xs font-mono-tech">
-              ${m.venduta ? 'Segna Disponibile' : 'Segna Venduta'}
-            </button>
-            <button onclick="eliminaMaglia(${m.id})" class="px-3 py-1.5 bg-red-600 text-white text-xs font-mono-tech">
-              Elimina
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     async function toggleVenduta(id, nuovoStato) {

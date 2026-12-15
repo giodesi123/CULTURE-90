@@ -203,7 +203,6 @@
   <section id="contatti" class="scroll-mt-16 sm:scroll-mt-20 border-t border-neutral-200 bg-white py-14 sm:py-24 px-4 sm:px-10">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       
-      <!-- Colonna Sinistra: Info & Filosofia -->
       <div class="lg:col-span-6 space-y-4 sm:space-y-6">
         <div class="flex items-center gap-2 text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500">
           <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
@@ -215,7 +214,7 @@
         </h2>
 
         <p class="text-neutral-600 text-sm sm:text-base max-w-md leading-relaxed">
-          Ogni pezzo in archivio è autentico al 100%, controllato nelle etichette, nelle cuciture e nei dettagli dell'epoca. Gli acquisti avvengono in totale sicurezza tramite Vinted.
+          Ogni pezzo in archivio è autentico, controllato nelle etichette, nelle cuciture e nei dettagli dell'epoca. Gli acquisti avvengono in sicurezza tramite Vinted.
         </p>
 
         <div class="pt-2 space-y-2 text-xs font-mono-tech text-neutral-500">
@@ -231,7 +230,6 @@
         </div>
       </div>
 
-      <!-- Colonna Destra: Link Diretti Mobile-Friendly -->
       <div class="lg:col-span-6 space-y-3 sm:space-y-4">
         <a href="https://www.vinted.it" target="_blank" rel="noopener noreferrer" class="group block border border-neutral-200 hover:border-black bg-[#FAFAFA] p-5 transition">
           <div class="flex items-center justify-between">
@@ -270,21 +268,33 @@
     </div>
   </section>
 
-  <!-- MODALE DETTAGLIO MAGLIA (Si apre al tap sulla card) -->
+  <!-- MODALE DETTAGLIO MAGLIA CON GALLERIA MULTI-FOTO -->
   <div id="modale-maglia" onclick="chiudiModale(event)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-none shadow-2xl flex flex-col">
-      <!-- Barra chiusura mobile -->
+      <!-- Barra chiusura -->
       <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
         <span id="modale-codice" class="text-xs font-mono-tech text-neutral-500">MDC / 001</span>
         <button onclick="chiudiModale()" class="w-8 h-8 flex items-center justify-center bg-neutral-100 hover:bg-black hover:text-white rounded-full text-sm font-bold transition">✕</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div class="aspect-[4/5] bg-neutral-100 relative">
-          <img id="modale-img" src="" alt="" class="w-full h-full object-cover" />
-          <span id="modale-taglia" class="absolute top-3 left-3 bg-white text-black text-xs font-mono-tech font-bold px-2.5 py-1 shadow-sm">L</span>
+        <!-- Colonna Galleria Foto -->
+        <div class="bg-neutral-100 flex flex-col">
+          <div id="modale-gallery-box" class="aspect-[4/5] relative overflow-hidden select-none">
+            <img id="modale-img" src="" alt="" class="w-full h-full object-cover transition duration-300" />
+            <span id="modale-taglia" class="absolute top-3 left-3 bg-white text-black text-xs font-mono-tech font-bold px-2.5 py-1 shadow-sm">L</span>
+            <span id="modale-foto-counter" class="hidden absolute top-3 right-3 bg-black/75 text-white text-[10px] font-mono-tech px-2 py-0.5">1 / 3</span>
+
+            <!-- Frecce navigazione galleria -->
+            <button id="btn-prev-foto" onclick="cambiaFoto(-1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow flex items-center justify-center text-sm font-bold">‹</button>
+            <button id="btn-next-foto" onclick="cambiaFoto(1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow flex items-center justify-center text-sm font-bold">›</button>
+          </div>
+
+          <!-- Miniature cliccabili -->
+          <div id="modale-thumbs" class="hidden flex gap-2 p-2.5 bg-white border-t border-neutral-200 overflow-x-auto no-scrollbar"></div>
         </div>
 
+        <!-- Colonna Info -->
         <div class="p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -295,9 +305,7 @@
             <p id="modale-descrizione" class="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line"></p>
           </div>
 
-          <div id="modale-cta" class="pt-2 space-y-2">
-            <!-- Bottone Vinted generato dinamicamente -->
-          </div>
+          <div id="modale-cta" class="pt-2 space-y-2"></div>
         </div>
       </div>
     </div>
@@ -324,6 +332,9 @@
     let filtroTaglia = 'Tutte';
     let soloDisponibili = false;
     let testoRicerca = '';
+
+    let fotoModaleCorrenti = [];
+    let indiceFotoModale = 0;
 
     async function caricaMaglie() {
       const { data, error } = await sb
@@ -371,17 +382,74 @@
       renderizzaMaglie();
     }
 
+    function aggiornaFotoModale() {
+      const imgEl = document.getElementById('modale-img');
+      imgEl.src = fotoModaleCorrenti[indiceFotoModale];
+
+      const hasMulti = fotoModaleCorrenti.length > 1;
+      const counterEl = document.getElementById('modale-foto-counter');
+      const prevBtn = document.getElementById('btn-prev-foto');
+      const nextBtn = document.getElementById('btn-next-foto');
+      const thumbsEl = document.getElementById('modale-thumbs');
+
+      if (hasMulti) {
+        counterEl.classList.remove('hidden');
+        counterEl.innerText = `${indiceFotoModale + 1} / ${fotoModaleCorrenti.length}`;
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        thumbsEl.classList.remove('hidden');
+        thumbsEl.innerHTML = fotoModaleCorrenti.map((url, i) => `
+          <button onclick="selezionaFoto(${i})" class="shrink-0 w-12 h-14 overflow-hidden border-2 transition ${i === indiceFotoModale ? 'border-[#1DB954]' : 'border-transparent opacity-60 hover:opacity-100'}">
+            <img src="${url}" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        counterEl.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbsEl.classList.add('hidden');
+      }
+    }
+
+    function cambiaFoto(delta) {
+      if (fotoModaleCorrenti.length <= 1) return;
+      indiceFotoModale = (indiceFotoModale + delta + fotoModaleCorrenti.length) % fotoModaleCorrenti.length;
+      aggiornaFotoModale();
+    }
+
+    function selezionaFoto(idx) {
+      indiceFotoModale = idx;
+      aggiornaFotoModale();
+    }
+
+    // Swipe col dito sulla foto nel modale
+    let touchStartX = 0;
+    const galleryBox = document.getElementById('modale-gallery-box');
+    galleryBox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    galleryBox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        cambiaFoto(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
     function apriModale(id) {
       const m = tutteLeMaglie.find(item => item.id === id);
       if (!m) return;
 
+      fotoModaleCorrenti = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : [m.immagine_url];
+      indiceFotoModale = 0;
+
       document.getElementById('modale-codice').innerText = m.codice || 'MATCHDAY ARCHIVE';
-      document.getElementById('modale-img').src = m.immagine_url;
       document.getElementById('modale-img').alt = m.titolo;
       document.getElementById('modale-taglia').innerText = m.taglia;
       document.getElementById('modale-prezzo').innerText = `€${Number(m.prezzo).toFixed(2)}`;
       document.getElementById('modale-titolo').innerText = m.titolo;
       document.getElementById('modale-descrizione').innerText = m.descrizione || 'Maglia originale selezionata e verificata nei dettagli.';
+
+      aggiornaFotoModale();
 
       const statoEl = document.getElementById('modale-stato');
       const ctaEl = document.getElementById('modale-cta');
@@ -432,6 +500,7 @@
 
       griglia.innerHTML = filtrate.map((m, idx) => {
         const codice = m.codice || `MDC / ${String(tutteLeMaglie.length - idx).padStart(3, '0')}`;
+        const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 1) ? m.immagini.length : 0;
         return `
           <article class="group flex flex-col">
             <div onclick="apriModale(${m.id})" class="cursor-pointer relative aspect-[4/5] bg-[#EFEFEF] overflow-hidden mb-2.5 sm:mb-4">
@@ -441,6 +510,13 @@
               <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white text-black text-[10px] sm:text-xs font-mono-tech font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 shadow-sm">
                 ${m.taglia}
               </span>
+
+              <!-- Badge Multi-foto -->
+              ${numFoto > 1 && !m.venduta ? `
+                <span class="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-black/75 text-white text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5">
+                  +${numFoto - 1} FOTO
+                </span>
+              ` : ''}
 
               <!-- Badge Venduta -->
               ${m.venduta ? `

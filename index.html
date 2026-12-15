@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Matchday Club — Authentic Football Archive</title>
+  <meta name="description" content="Maglie da calcio originali selezionate. Pezzi unici, verificati nei dettagli." />
+
+  <!-- Favicon M® -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAFAFA' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='32'%3EM%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%231DB954'/%3E%3C/svg%3E" />
+
+  <!-- Anteprima Social (WhatsApp, Instagram, TikTok) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Matchday Club" />
+  <meta property="og:title" content="Matchday Club — Authentic Football Archive" />
+  <meta property="og:description" content="Maglie da calcio originali selezionate. Pezzi unici, verificati nei dettagli." />
+  <meta property="og:url" content="https://culture90.vercel.app/" />
+  <meta property="og:image" content="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Matchday Club — Authentic Football Archive" />
+  <meta name="twitter:description" content="Maglie da calcio originali selezionate. Pezzi unici, verificati nei dettagli." />
+  <meta name="twitter:image" content="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,9 +187,9 @@
         />
       </div>
 
-      <!-- Filtri Taglia e Stato scorrevoli su mobile -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+      <!-- Filtri Taglia, Stato e Ordinamento -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
           <span class="text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mr-1 shrink-0">TAGLIA</span>
           <button onclick="setFiltroTaglia('Tutte')" data-taglia="Tutte" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#111111] text-white transition">Tutte</button>
           <button onclick="setFiltroTaglia('S')" data-taglia="S" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">S</button>
@@ -181,11 +198,19 @@
           <button onclick="setFiltroTaglia('XL')" data-taglia="XL" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">XL</button>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="setSoloDisponibili(false)" id="btn-stato-tutte" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-white text-black transition">Tutte</button>
-          <button onclick="setSoloDisponibili(true)" id="btn-stato-disp" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span> Solo disponibili
-          </button>
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="setSoloDisponibili(false)" id="btn-stato-tutte" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-white text-black transition">Tutte</button>
+            <button onclick="setSoloDisponibili(true)" id="btn-stato-disp" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span> Solo disponibili
+            </button>
+          </div>
+
+          <select id="select-ordine" onchange="setOrdinamento(this.value)" class="px-3 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-700 focus:border-black focus:outline-none">
+            <option value="recenti">Più recenti</option>
+            <option value="prezzo_asc">Prezzo: crescente</option>
+            <option value="prezzo_desc">Prezzo: decrescente</option>
+          </select>
         </div>
       </div>
     </div>
@@ -281,13 +306,18 @@
     </div>
   </section>
 
-  <!-- MODALE DETTAGLIO MAGLIA CON GALLERIA MULTI-FOTO -->
+  <!-- MODALE DETTAGLIO MAGLIA CON GALLERIA MULTI-FOTO E LINK DIRETTO -->
   <div id="modale-maglia" onclick="chiudiModale(event)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-xl shadow-2xl flex flex-col">
       <!-- Barra chiusura -->
       <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
         <span id="modale-codice" class="text-xs font-mono-tech text-neutral-500">MDC / 001</span>
-        <button onclick="chiudiModale()" class="w-8 h-8 flex items-center justify-center bg-neutral-100 hover:bg-black hover:text-white rounded-full text-sm font-bold transition">✕</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-copia-link" onclick="copiaLinkMaglia()" class="px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-black hover:text-white text-[11px] font-semibold transition flex items-center gap-1.5">
+            <span>Condividi link</span>
+          </button>
+          <button onclick="chiudiModale()" class="w-8 h-8 flex items-center justify-center bg-neutral-100 hover:bg-black hover:text-white rounded-full text-sm font-bold transition">✕</button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2">
@@ -345,9 +375,11 @@
     let filtroTaglia = 'Tutte';
     let soloDisponibili = false;
     let testoRicerca = '';
+    let ordinamento = 'recenti';
 
     let fotoModaleCorrenti = [];
     let indiceFotoModale = 0;
+    let idMagliaModale = null;
 
     async function caricaMaglie() {
       const { data, error } = await sb
@@ -362,10 +394,25 @@
 
       tutteLeMaglie = data || [];
       renderizzaMaglie();
+
+      // Controlla se nell'URL c'è ?maglia=ID (es. condiviso da Instagram)
+      const params = new URLSearchParams(window.location.search);
+      const magliaIdParam = params.get('maglia');
+      if (magliaIdParam) {
+        const idNum = Number(magliaIdParam);
+        if (tutteLeMaglie.some(m => m.id === idNum)) {
+          apriModale(idNum);
+        }
+      }
     }
 
     function setRicerca(val) {
       testoRicerca = val.toLowerCase().trim();
+      renderizzaMaglie();
+    }
+
+    function setOrdinamento(val) {
+      ordinamento = val;
       renderizzaMaglie();
     }
 
@@ -393,6 +440,21 @@
         btnTutte.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
       }
       renderizzaMaglie();
+    }
+
+    function copiaLinkMaglia() {
+      if (!idMagliaModale) return;
+      const urlDiretto = `${window.location.origin}${window.location.pathname}?maglia=${idMagliaModale}`;
+      const btn = document.getElementById('btn-copia-link');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlDiretto).then(() => {
+          btn.innerHTML = '<span>Link copiato ✓</span>';
+          setTimeout(() => { btn.innerHTML = '<span>Condividi link</span>'; }, 2000);
+        });
+      } else {
+        prompt('Copia questo link diretto alla maglia:', urlDiretto);
+      }
     }
 
     function aggiornaFotoModale() {
@@ -451,8 +513,13 @@
       const m = tutteLeMaglie.find(item => item.id === id);
       if (!m) return;
 
+      idMagliaModale = m.id;
       fotoModaleCorrenti = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : [m.immagine_url];
       indiceFotoModale = 0;
+
+      // Aggiorna l'URL del browser con ?maglia=ID senza ricaricare
+      const nuovoUrl = `${window.location.pathname}?maglia=${m.id}`;
+      window.history.replaceState({}, '', nuovoUrl);
 
       const codiceTesto = m.codice || 'MATCHDAY ARCHIVE';
       document.getElementById('modale-codice').innerText = codiceTesto;
@@ -493,12 +560,14 @@
     }
 
     function chiudiModale() {
+      idMagliaModale = null;
+      window.history.replaceState({}, '', window.location.pathname);
       document.getElementById('modale-maglia').classList.add('hidden');
       document.body.style.overflow = '';
     }
 
     function renderizzaMaglie() {
-      const filtrate = tutteLeMaglie.filter(m => {
+      let filtrate = tutteLeMaglie.filter(m => {
         const matchTaglia = filtroTaglia === 'Tutte' || m.taglia === filtroTaglia;
         const matchStato = !soloDisponibili || !m.venduta;
         const matchTesto = !testoRicerca || 
@@ -507,6 +576,12 @@
           (m.codice && m.codice.toLowerCase().includes(testoRicerca));
         return matchTaglia && matchStato && matchTesto;
       });
+
+      if (ordinamento === 'prezzo_asc') {
+        filtrate.sort((a, b) => Number(a.prezzo) - Number(b.prezzo));
+      } else if (ordinamento === 'prezzo_desc') {
+        filtrate.sort((a, b) => Number(b.prezzo) - Number(a.prezzo));
+      }
 
       const numStr = String(filtrate.length).padStart(2, '0');
       document.getElementById('contatore-header').innerText = `(${numStr})`;

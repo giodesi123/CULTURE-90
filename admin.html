@@ -23,7 +23,7 @@
     </div>
 
     <!-- SCHERMATA LOGIN -->
-    <div id="box-login" class="max-w-md mx-auto bg-white border border-neutral-200 p-8">
+    <div id="box-login" class="max-w-md mx-auto bg-white border border-neutral-200 p-6 sm:p-8">
       <h1 class="text-2xl font-bold mb-2">Accesso Riservato</h1>
       <p class="text-xs text-neutral-500 mb-6">Inserisci le credenziali admin create su Supabase.</p>
       <form onsubmit="login(event)" class="space-y-4">
@@ -35,30 +35,30 @@
           <label class="block text-xs font-mono-tech uppercase mb-1">Password</label>
           <input type="password" id="password" required class="w-full border border-neutral-300 px-3 py-2.5 text-sm focus:outline-none focus:border-black" />
         </div>
-        <button type="submit" class="w-full bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black font-mono-tech text-xs font-bold uppercase py-3 transition">
+        <button type="submit" class="w-full bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black font-mono-tech text-xs font-bold uppercase py-3.5 transition">
           Entra nel pannello
         </button>
         <p id="login-msg" class="text-xs text-red-600 mt-2"></p>
       </form>
     </div>
 
-    <!-- PANNELLO GESTIONE (Visibile solo dopo il login) -->
-    <div id="box-dashboard" class="hidden space-y-12">
+    <!-- PANNELLO GESTIONE -->
+    <div id="box-dashboard" class="hidden space-y-10">
       
       <!-- Form Aggiungi Maglia -->
-      <div class="bg-white border border-neutral-200 p-6 sm:p-8">
+      <div class="bg-white border border-neutral-200 p-5 sm:p-8">
         <h2 class="text-xl font-bold mb-6">Carica nuova maglia in archivio</h2>
         <form onsubmit="aggiungiMaglia(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           
           <div>
             <label class="block text-xs font-mono-tech uppercase mb-1">Titolo Maglia *</label>
-            <input type="text" id="titolo" placeholder="Es. Italia 1994 Home Baggio" required class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+            <input type="text" id="titolo" placeholder="Es. Italia 1994 Home Baggio" required class="w-full border border-neutral-300 px-3 py-2.5 text-sm" />
           </div>
 
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-xs font-mono-tech uppercase mb-1">Taglia *</label>
-              <select id="taglia" class="w-full border border-neutral-300 px-2 py-2 text-sm bg-white">
+              <select id="taglia" class="w-full border border-neutral-300 px-2 py-2.5 text-sm bg-white">
                 <option value="S">S</option>
                 <option value="M">M</option>
                 <option value="L" selected>L</option>
@@ -67,31 +67,31 @@
             </div>
             <div>
               <label class="block text-xs font-mono-tech uppercase mb-1">Prezzo (€) *</label>
-              <input type="number" step="0.01" id="prezzo" placeholder="85" required class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+              <input type="number" step="0.01" id="prezzo" placeholder="85" required class="w-full border border-neutral-300 px-3 py-2.5 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-mono-tech uppercase mb-1">Codice</label>
-              <input type="text" id="codice" placeholder="MDC / 005" class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+              <input type="text" id="codice" placeholder="MDC / 001" class="w-full border border-neutral-300 px-3 py-2.5 text-sm" />
             </div>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-mono-tech uppercase mb-1">Breve Descrizione</label>
-            <input type="text" id="descrizione" placeholder="Condizioni 9/10, originale dell'epoca, vestibilità regolare..." class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+            <label class="block text-xs font-mono-tech uppercase mb-1">Descrizione & Misure</label>
+            <textarea id="descrizione" rows="2" placeholder="Condizioni 9/10, originale dell'epoca. Misure: ascella-ascella 55cm, lunghezza 73cm." class="w-full border border-neutral-300 px-3 py-2 text-sm"></textarea>
           </div>
 
           <div>
             <label class="block text-xs font-mono-tech uppercase mb-1">Link Annuncio Vinted *</label>
-            <input type="url" id="link_vinted" placeholder="https://www.vinted.it/items/..." required class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+            <input type="url" id="link_vinted" placeholder="https://www.vinted.it/items/..." required class="w-full border border-neutral-300 px-3 py-2.5 text-sm" />
           </div>
 
           <div>
-            <label class="block text-xs font-mono-tech uppercase mb-1">Foto Maglia *</label>
-            <input type="file" id="foto" accept="image/*" required class="w-full border border-neutral-300 px-3 py-1.5 text-sm bg-neutral-50" />
+            <label class="block text-xs font-mono-tech uppercase mb-1">Foto Maglia * (ottimizzata in automatico)</label>
+            <input type="file" id="foto" accept="image/*" required class="w-full border border-neutral-300 px-3 py-2 text-sm bg-neutral-50" />
           </div>
 
           <div class="sm:col-span-2 pt-2">
-            <button type="submit" id="btn-salva" class="w-full bg-[#1DB954] hover:bg-[#18a349] text-black font-mono-tech text-xs font-bold uppercase py-3.5 transition">
+            <button type="submit" id="btn-salva" class="w-full bg-[#1DB954] hover:bg-[#18a349] text-black font-mono-tech text-xs font-bold uppercase py-4 transition">
               + Pubblica sul sito
             </button>
             <p id="status-msg" class="text-xs font-mono-tech mt-2 text-neutral-600"></p>
@@ -112,6 +112,43 @@
     const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Comprime l'immagine da telefono prima dell'upload (max 1200px, JPEG 82%)
+    function comprimiImmagine(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 1200;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+              resolve(blob || file);
+            }, 'image/jpeg', 0.82);
+          };
+        };
+      });
+    }
 
     async function controllaSessione() {
       const { data: { session } } = await sb.auth.getSession();
@@ -146,12 +183,16 @@
       const btn = document.getElementById('btn-salva');
       const status = document.getElementById('status-msg');
       btn.disabled = true;
-      status.innerText = 'Caricamento foto e dati in corso...';
+      status.innerText = 'Ottimizzazione foto e caricamento in corso...';
 
-      const file = document.getElementById('foto').files[0];
-      const nomeFile = `${Date.now()}_${file.name.replace(/\s+/g, '-')}`;
+      const fileOriginale = document.getElementById('foto').files[0];
+      const fileOttimizzato = await comprimiImmagine(fileOriginale);
+      const nomeFile = `${Date.now()}.jpg`;
 
-      const { error: uploadErr } = await sb.storage.from('foto-maglie').upload(nomeFile, file);
+      const { error: uploadErr } = await sb.storage.from('foto-maglie').upload(nomeFile, fileOttimizzato, {
+        contentType: 'image/jpeg'
+      });
+
       if (uploadErr) {
         status.innerText = 'Errore upload foto: ' + uploadErr.message;
         btn.disabled = false;
@@ -183,17 +224,23 @@
 
     async function caricaListaAdmin() {
       const { data } = await sb.from('maglie').select('*').order('created_at', { ascending: false });
+      const lista = data || [];
+      
+      // Suggerisce in automatico il prossimo codice MDC / 00X
+      const prossimoNumero = String(lista.length + 1).padStart(3, '0');
+      document.getElementById('codice').value = `MDC / ${prossimoNumero}`;
+
       const container = document.getElementById('lista-admin');
-      container.innerHTML = (data || []).map(m => `
-        <div class="bg-white border border-neutral-200 p-4 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img src="${m.immagine_url}" class="w-14 h-16 object-cover bg-neutral-100" />
+      container.innerHTML = lista.map(m => `
+        <div class="bg-white border border-neutral-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${m.immagine_url}" class="w-12 h-14 object-cover bg-neutral-100 shrink-0" />
             <div>
-              <div class="font-bold text-sm">${m.titolo} <span class="text-xs font-mono-tech text-neutral-400">(${m.taglia})</span></div>
-              <div class="text-xs text-neutral-500">€${m.prezzo} — ${m.venduta ? '<span class="text-red-600 font-bold">VENDUTA</span>' : '<span class="text-green-600 font-bold">DISPONIBILE</span>'}</div>
+              <div class="font-bold text-sm leading-tight">${m.titolo} <span class="text-xs font-mono-tech text-neutral-400">(${m.taglia})</span></div>
+              <div class="text-xs text-neutral-500 mt-0.5">€${m.prezzo} — ${m.venduta ? '<span class="text-red-600 font-bold">VENDUTA</span>' : '<span class="text-green-600 font-bold">DISPONIBILE</span>'}</div>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 self-end sm:self-center">
             <button onclick="toggleVenduta(${m.id}, ${!m.venduta})" class="px-3 py-1.5 border border-neutral-300 hover:border-black text-xs font-mono-tech">
               ${m.venduta ? 'Segna Disponibile' : 'Segna Venduta'}
             </button>

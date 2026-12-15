@@ -9,7 +9,386 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; background-<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchday Club — Authentic Football Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
     body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111111; }
+    .font-mono-tech { font-family: 'Space Mono', monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1DB954] selection:text-white">
+
+  <!-- TOP BAR NERA -->
+  <div class="bg-[#111111] text-white text-[10px] sm:text-xs font-mono-tech tracking-widest uppercase py-2 px-4 sm:px-10 flex justify-between items-center">
+    <span>IL CALCIO PASSA. LE MAGLIE RESTANO.</span>
+    <span class="text-[#22C55E] hidden sm:inline">PEZZI UNICI. STORIE VERE.</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="border-b border-neutral-200 bg-[#FAFAFA]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="leading-none tracking-tighter font-extrabold text-xl sm:text-2xl text-[#111111]">
+        matchday<sup class="text-[10px] sm:text-xs font-normal ml-0.5">®</sup><br>club
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-10 text-xs sm:text-sm font-medium">
+        <a href="#archivio" class="flex items-center gap-1.5 text-[#111111]">
+          Catalogo <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span>
+        </a>
+        <a href="contatti.html" class="text-neutral-600 hover:text-black transition">Contatti</a>
+        <a href="https://instagram.com" target="_blank" class="flex items-center gap-1 border border-neutral-300 rounded px-2 py-1 text-[11px] sm:text-xs hover:border-black transition" title="Instagram">
+          IG ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION OTTIMIZZATA MOBILE -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-10 py-8 sm:py-12 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Colonna Sinistra -->
+      <div class="lg:col-span-6 space-y-4 sm:space-y-6">
+        <div class="flex items-center gap-2 text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500">
+          <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
+          INDEPENDENT FOOTBALL CULTURE
+        </div>
+
+        <h1 class="text-4xl sm:text-7xl font-black tracking-tight leading-[0.95] text-[#111111]">
+          AUTHENTIC<br>
+          FOOTBALL<br>
+          ARCHIVE.
+        </h1>
+
+        <p class="text-neutral-600 text-sm sm:text-lg max-w-md leading-relaxed">
+          Maglie originali selezionate.<br>
+          Pezzi unici, verificati nei dettagli.
+        </p>
+
+        <div class="pt-1 sm:pt-2">
+          <a href="#archivio" class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-4 bg-[#1DB954] hover:bg-[#18a349] text-black font-semibold text-sm px-6 py-3.5 sm:py-4 transition">
+            Scopri le maglie disponibili
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="pt-4 sm:pt-8 hidden sm:flex items-center justify-between max-w-md text-[11px] font-mono-tech uppercase tracking-widest text-neutral-400">
+          <span>DA APPASSIONATI, PER APPASSIONATI.</span>
+          <a href="#archivio" class="text-black text-sm">↓</a>
+        </div>
+      </div>
+
+      <!-- Colonna Destra (Foto Hero) -->
+      <div class="lg:col-span-6">
+        <div class="relative aspect-[4/3] sm:aspect-[4/4] bg-neutral-200 overflow-hidden">
+          <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Maglia Vintage Italia" class="w-full h-full object-cover object-center" />
+          <div class="absolute top-3 left-3 sm:top-4 sm:left-4 text-[9px] sm:text-[10px] font-mono-tech text-white/90 tracking-widest uppercase drop-shadow">
+            THE BEAUTIFUL GAME.
+          </div>
+          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 text-[9px] sm:text-[10px] font-mono-tech text-white/90 tracking-widest uppercase drop-shadow">
+            EST. 2026
+          </div>
+          <div class="absolute bottom-14 sm:bottom-16 right-3 sm:right-4 bg-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-mono-tech font-bold tracking-wider uppercase shadow-sm flex items-center gap-1.5">
+            <span class="text-[#1DB954]">✓</span> ORIGINALS ONLY
+          </div>
+          <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 text-white font-black uppercase text-base sm:text-xl leading-tight tracking-tight drop-shadow">
+            OGNI MAGLIA,<br>UNA STORIA.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER BAR NERA -->
+  <div class="bg-[#111111] text-white py-3 px-4 overflow-hidden">
+    <div class="max-w-7xl mx-auto flex justify-between items-center text-[10px] sm:text-[11px] font-mono-tech tracking-widest uppercase whitespace-nowrap gap-4 sm:gap-6">
+      <span>MORE THAN A SHIRT.</span>
+      <span class="text-[#22C55E]">+</span>
+      <span>LESS HYPE. MORE HISTORY.</span>
+      <span class="text-[#22C55E] hidden sm:inline">+</span>
+      <span class="hidden sm:inline">FOR THE LOVE OF THE GAME.</span>
+    </div>
+  </div>
+
+  <!-- SEZIONE ARCHIVIO / CATALOGO -->
+  <section id="archivio" class="max-w-7xl mx-auto px-3 sm:px-10 py-10 sm:py-24">
+    
+    <!-- Header Archivio -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-200 pb-5 sm:pb-8 gap-2 sm:gap-4">
+      <div>
+        <p class="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest text-neutral-500 mb-1 sm:mb-2">
+          SELEZIONATE. VERIFICATE. PRONTE A GIOCARE.
+        </p>
+        <h2 class="text-3xl sm:text-6xl font-black tracking-tight text-[#111111]">
+          L’archivio<span class="text-[#1DB954]">.</span>
+          <sup id="contatore-header" class="text-xs sm:text-sm font-mono-tech font-normal text-neutral-400 ml-1">(00)</sup>
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-500 sm:text-right">
+        Iconiche allora. Uniche, ancora oggi.
+      </p>
+    </div>
+
+    <!-- Barra Ricerca + Filtri Mobile Friendly -->
+    <div class="py-4 sm:py-6 space-y-3 sm:space-y-4">
+      <!-- Ricerca rapida -->
+      <div class="relative">
+        <input 
+          type="text" 
+          id="input-ricerca" 
+          oninput="setRicerca(this.value)" 
+          placeholder="Cerca squadra, anno o giocatore (es. Italia, 1998, Del Piero)..." 
+          class="w-full bg-white border border-neutral-300 focus:border-black focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm placeholder:text-neutral-400"
+        />
+      </div>
+
+      <!-- Filtri Taglia e Stato scorrevoli su mobile -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mr-1 shrink-0">TAGLIA</span>
+          <button onclick="setFiltroTaglia('Tutte')" data-taglia="Tutte" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#111111] text-white transition">Tutte</button>
+          <button onclick="setFiltroTaglia('S')" data-taglia="S" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">S</button>
+          <button onclick="setFiltroTaglia('M')" data-taglia="M" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">M</button>
+          <button onclick="setFiltroTaglia('L')" data-taglia="L" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">L</button>
+          <button onclick="setFiltroTaglia('XL')" data-taglia="XL" class="btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition">XL</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setSoloDisponibili(false)" id="btn-stato-tutte" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-white text-black transition">Tutte</button>
+          <button onclick="setSoloDisponibili(true)" id="btn-stato-disp" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span> Solo disponibili
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p id="contatore-testo" class="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest text-neutral-400 mb-4 sm:mb-6">
+      CARICAMENTO ARCHIVIO...
+    </p>
+
+    <!-- Griglia Maglie: 2 colonne su mobile, 3 su desktop -->
+    <div id="griglia-maglie" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+      <!-- Le card vengono generate via JavaScript da Supabase -->
+    </div>
+  </section>
+
+  <!-- MODALE DETTAGLIO MAGLIA (Si apre al tap sulla card) -->
+  <div id="modale-maglia" onclick="chiudiModale(event)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-none shadow-2xl flex flex-col">
+      <!-- Barra chiusura mobile -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
+        <span id="modale-codice" class="text-xs font-mono-tech text-neutral-500">MDC / 001</span>
+        <button onclick="chiudiModale()" class="w-8 h-8 flex items-center justify-center bg-neutral-100 hover:bg-black hover:text-white rounded-full text-sm font-bold transition">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div class="aspect-[4/5] bg-neutral-100 relative">
+          <img id="modale-img" src="" alt="" class="w-full h-full object-cover" />
+          <span id="modale-taglia" class="absolute top-3 left-3 bg-white text-black text-xs font-mono-tech font-bold px-2.5 py-1 shadow-sm">L</span>
+        </div>
+
+        <div class="p-5 sm:p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="modale-stato" class="text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 bg-[#1DB954]/15 text-[#15803d] font-bold">DISPONIBILE</span>
+              <span id="modale-prezzo" class="text-xl font-black text-[#111111]">€0.00</span>
+            </div>
+            <h3 id="modale-titolo" class="text-xl sm:text-2xl font-extrabold text-[#111111] leading-tight"></h3>
+            <p id="modale-descrizione" class="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div id="modale-cta" class="pt-2 space-y-2">
+            <!-- Bottone Vinted generato dinamicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-neutral-200 bg-white py-8 sm:py-10 px-4 sm:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] sm:text-xs font-mono-tech text-neutral-500">
+      <div>MATCHDAY CLUB — ARCHIVE © 2026</div>
+      <div class="flex gap-6">
+        <a href="contatti.html" class="hover:text-black">CONTATTI</a>
+        <a href="admin.html" class="hover:text-black">ADMIN</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let tutteLeMaglie = [];
+    let filtroTaglia = 'Tutte';
+    let soloDisponibili = false;
+    let testoRicerca = '';
+
+    async function caricaMaglie() {
+      const { data, error } = await sb
+        .from('maglie')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        document.getElementById('contatore-testo').innerText = 'ERRORE DI CONNESSIONE AL DATABASE.';
+        return;
+      }
+
+      tutteLeMaglie = data || [];
+      renderizzaMaglie();
+    }
+
+    function setRicerca(val) {
+      testoRicerca = val.toLowerCase().trim();
+      renderizzaMaglie();
+    }
+
+    function setFiltroTaglia(taglia) {
+      filtroTaglia = taglia;
+      document.querySelectorAll('.btn-taglia').forEach(btn => {
+        if (btn.dataset.taglia === taglia) {
+          btn.className = 'btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#111111] text-white transition';
+        } else {
+          btn.className = 'btn-taglia shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white hover:border-black transition';
+        }
+      });
+      renderizzaMaglie();
+    }
+
+    function setSoloDisponibili(val) {
+      soloDisponibili = val;
+      const btnTutte = document.getElementById('btn-stato-tutte');
+      const btnDisp = document.getElementById('btn-stato-disp');
+      if (!val) {
+        btnTutte.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-white text-black transition';
+        btnDisp.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition flex items-center gap-1.5';
+      } else {
+        btnDisp.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-white text-black transition flex items-center gap-1.5';
+        btnTutte.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
+      }
+      renderizzaMaglie();
+    }
+
+    function apriModale(id) {
+      const m = tutteLeMaglie.find(item => item.id === id);
+      if (!m) return;
+
+      document.getElementById('modale-codice').innerText = m.codice || 'MATCHDAY ARCHIVE';
+      document.getElementById('modale-img').src = m.immagine_url;
+      document.getElementById('modale-img').alt = m.titolo;
+      document.getElementById('modale-taglia').innerText = m.taglia;
+      document.getElementById('modale-prezzo').innerText = `€${Number(m.prezzo).toFixed(2)}`;
+      document.getElementById('modale-titolo').innerText = m.titolo;
+      document.getElementById('modale-descrizione').innerText = m.descrizione || 'Maglia originale selezionata e verificata nei dettagli.';
+
+      const statoEl = document.getElementById('modale-stato');
+      const ctaEl = document.getElementById('modale-cta');
+
+      if (m.venduta) {
+        statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 bg-neutral-200 text-neutral-600 font-bold';
+        statoEl.innerText = 'VENDUTA';
+        ctaEl.innerHTML = `<button disabled class="w-full py-3.5 bg-neutral-200 text-neutral-500 text-xs font-mono-tech uppercase tracking-wider cursor-not-allowed">Non più disponibile</button>`;
+      } else {
+        statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 bg-[#1DB954]/15 text-[#15803d] font-bold';
+        statoEl.innerText = 'DISPONIBILE';
+        ctaEl.innerHTML = `
+          <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 bg-[#1DB954] hover:bg-[#18a349] text-black text-xs font-mono-tech font-bold uppercase tracking-wider text-center transition flex items-center justify-center gap-2">
+            Acquista su Vinted <span>↗</span>
+          </a>
+        `;
+      }
+
+      document.getElementById('modale-maglia').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function chiudiModale() {
+      document.getElementById('modale-maglia').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderizzaMaglie() {
+      const filtrate = tutteLeMaglie.filter(m => {
+        const matchTaglia = filtroTaglia === 'Tutte' || m.taglia === filtroTaglia;
+        const matchStato = !soloDisponibili || !m.venduta;
+        const matchTesto = !testoRicerca || 
+          (m.titolo && m.titolo.toLowerCase().includes(testoRicerca)) ||
+          (m.descrizione && m.descrizione.toLowerCase().includes(testoRicerca)) ||
+          (m.codice && m.codice.toLowerCase().includes(testoRicerca));
+        return matchTaglia && matchStato && matchTesto;
+      });
+
+      const numStr = String(filtrate.length).padStart(2, '0');
+      document.getElementById('contatore-header').innerText = `(${numStr})`;
+      document.getElementById('contatore-testo').innerText = `${filtrate.length} MAGLIE NELL'ARCHIVIO`;
+
+      const griglia = document.getElementById('griglia-maglie');
+      if (filtrate.length === 0) {
+        griglia.innerHTML = `<div class="col-span-full py-12 text-center text-xs sm:text-sm text-neutral-500">Nessuna maglia trovata con questi filtri.</div>`;
+        return;
+      }
+
+      griglia.innerHTML = filtrate.map((m, idx) => {
+        const codice = m.codice || `MDC / ${String(tutteLeMaglie.length - idx).padStart(3, '0')}`;
+        return `
+          <article class="group flex flex-col">
+            <div onclick="apriModale(${m.id})" class="cursor-pointer relative aspect-[4/5] bg-[#EFEFEF] overflow-hidden mb-2.5 sm:mb-4">
+              <img src="${m.immagine_url}" alt="${m.titolo}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${m.venduta ? 'opacity-75' : ''}" />
+              
+              <!-- Badge Taglia -->
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white text-black text-[10px] sm:text-xs font-mono-tech font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 shadow-sm">
+                ${m.taglia}
+              </span>
+
+              <!-- Badge Venduta -->
+              ${m.venduta ? `
+                <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-[#111111] text-white text-[9px] sm:text-[10px] font-mono-tech tracking-widest uppercase px-2 py-0.5 sm:px-3 sm:py-1">
+                  VENDUTA
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-neutral-400 mb-0.5 sm:mb-1">
+              <span class="truncate pr-1">${codice}</span>
+              <span class="text-black font-bold text-xs sm:text-sm shrink-0">€${Number(m.prezzo).toFixed(2)}</span>
+            </div>
+
+            <h3 onclick="apriModale(${m.id})" class="cursor-pointer font-bold text-sm sm:text-lg text-[#111111] leading-snug mb-1 line-clamp-2 hover:underline">${m.titolo}</h3>
+            <p class="hidden sm:block text-xs text-neutral-500 line-clamp-2 mb-4 flex-grow">${m.descrizione || ''}</p>
+            <div class="flex-grow sm:hidden mb-2"></div>
+
+            ${m.venduta ? `
+              <button disabled class="w-full py-2.5 sm:py-3 bg-neutral-200 text-neutral-500 text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider cursor-not-allowed">
+                Venduta
+              </button>
+            ` : `
+              <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 sm:py-3 bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black text-[10px] sm:text-xs font-mono-tech font-bold uppercase tracking-wider text-center transition flex items-center justify-center gap-1.5 sm:gap-2">
+                Vinted <span>↗</span>
+              </a>
+            `}
+          </article>
+        `;
+      }).join('');
+    }
+
+    caricaMaglie();
+  </script>
+</body>
+</html>color: #FAFAFA; color: #111111; }
     .font-mono-tech { font-family: 'Space Mono', monospace; }
   </style>
 </head>

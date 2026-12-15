@@ -111,7 +111,7 @@
   <script>
     // INSERISCI QUI I TUOI DATI SUPABASE
     const SUPABASE_URL = 'https://haqifjdaaaaxfshpzfivk.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_ngWGivuIBAQrUszuYxy-pg_BxZqLGjb';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     async function controllaSessione() {
@@ -130,7 +130,7 @@
       const password = document.getElementById('password').value;
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
-        document.getElementById('login-msg').innerText = 'Credenziali non valide.';
+        document.getElementById('login-msg').innerText = error.message;
       } else {
         controllaSessione();
       }

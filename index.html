@@ -13,6 +13,18 @@
     .font-mono-tech { font-family: 'Space Mono', monospace; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#1DB954] selection:text-white">
@@ -99,14 +111,29 @@
     </div>
   </section>
 
-  <!-- DIVIDER BAR NERA -->
-  <div class="bg-[#111111] text-white py-3 px-4 overflow-hidden">
-    <div class="max-w-7xl mx-auto flex justify-between items-center text-[10px] sm:text-[11px] font-mono-tech tracking-widest uppercase whitespace-nowrap gap-4 sm:gap-6">
-      <span>MORE THAN A SHIRT.</span>
-      <span class="text-[#22C55E]">+</span>
-      <span>LESS HYPE. MORE HISTORY.</span>
-      <span class="text-[#22C55E] hidden sm:inline">+</span>
-      <span class="hidden sm:inline">FOR THE LOVE OF THE GAME.</span>
+  <!-- DIVIDER BAR NERA SCORREVOLE -->
+  <div class="bg-[#111111] text-white py-3 overflow-hidden select-none">
+    <div class="animate-marquee flex items-center text-[10px] sm:text-[11px] font-mono-tech tracking-widest uppercase whitespace-nowrap">
+      <div class="flex items-center gap-6 px-3">
+        <span>MORE THAN A SHIRT.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>LESS HYPE. MORE HISTORY.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>FOR THE LOVE OF THE GAME.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>ORIGINALS ONLY.</span>
+        <span class="text-[#22C55E]">+</span>
+      </div>
+      <div class="flex items-center gap-6 px-3" aria-hidden="true">
+        <span>MORE THAN A SHIRT.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>LESS HYPE. MORE HISTORY.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>FOR THE LOVE OF THE GAME.</span>
+        <span class="text-[#22C55E]">+</span>
+        <span>ORIGINALS ONLY.</span>
+        <span class="text-[#22C55E]">+</span>
+      </div>
     </div>
   </div>
 

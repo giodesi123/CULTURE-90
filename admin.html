@@ -109,7 +109,6 @@
   </div>
 
   <script>
-    // INSERISCI QUI I TUOI DATI SUPABASE
     const SUPABASE_URL = 'https://haqifjdaaaaxfshpzfivk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -126,6 +125,7 @@
 
     async function login(e) {
       e.preventDefault();
+      document.getElementById('login-msg').innerText = 'Accesso in corso...';
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
       const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -151,7 +151,6 @@
       const file = document.getElementById('foto').files[0];
       const nomeFile = `${Date.now()}_${file.name.replace(/\s+/g, '-')}`;
 
-      // 1. Upload foto nel bucket 'foto-maglie'
       const { error: uploadErr } = await sb.storage.from('foto-maglie').upload(nomeFile, file);
       if (uploadErr) {
         status.innerText = 'Errore upload foto: ' + uploadErr.message;
@@ -159,10 +158,8 @@
         return;
       }
 
-      // 2. Ottieni URL pubblico
       const { data: urlData } = sb.storage.from('foto-maglie').getPublicUrl(nomeFile);
 
-      // 3. Salva riga nel database
       const { error: dbErr } = await sb.from('maglie').insert([{
         titolo: document.getElementById('titolo').value,
         taglia: document.getElementById('taglia').value,

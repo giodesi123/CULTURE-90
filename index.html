@@ -387,6 +387,10 @@
     let indiceFotoModale = 0;
     let idMagliaModale = null;
 
+    function isInArrivo(m) {
+      return !m.venduta && (!m.link_vinted || m.link_vinted === 'IN_ARRIVO');
+    }
+
     async function caricaMaglie() {
       const { data, error } = await sb
         .from('maglie')
@@ -518,6 +522,7 @@
       const m = tutteLeMaglie.find(item => item.id === id);
       if (!m) return;
 
+      const arrivo = isInArrivo(m);
       idMagliaModale = m.id;
       fotoModaleCorrenti = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : [m.immagine_url];
       indiceFotoModale = 0;
@@ -529,7 +534,7 @@
       document.getElementById('modale-codice').innerText = codiceTesto;
       document.getElementById('modale-img').alt = m.titolo;
       document.getElementById('modale-taglia').innerText = m.taglia;
-      document.getElementById('modale-prezzo').innerText = `€${Number(m.prezzo).toFixed(2)}`;
+      document.getElementById('modale-prezzo').innerText = Number(m.prezzo) > 0 ? `€${Number(m.prezzo).toFixed(2)}` : '';
       document.getElementById('modale-titolo').innerText = m.titolo;
       document.getElementById('modale-descrizione').innerText = m.descrizione || 'Maglia originale selezionata e verificata nei dettagli.';
 
@@ -537,13 +542,29 @@
 
       const statoEl = document.getElementById('modale-stato');
       const ctaEl = document.getElementById('modale-cta');
-      const msgWa = encodeURIComponent(`Ciao! Vorrei info sulla maglia "${m.titolo}" (${codiceTesto}, taglia ${m.taglia}).`);
+      const msgWa = encodeURIComponent(
+        arrivo
+          ? `Ciao! Vorrei informazioni o prenotare la maglia in arrivo "${m.titolo}" (${codiceTesto}, taglia ${m.taglia}).`
+          : `Ciao! Vorrei info sulla maglia "${m.titolo}" (${codiceTesto}, taglia ${m.taglia}).`
+      );
       const linkWa = `https://wa.me/393518734910?text=${msgWa}`;
 
       if (m.venduta) {
         statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-neutral-200 text-neutral-600 font-bold';
         statoEl.innerText = 'VENDUTA';
         ctaEl.innerHTML = `<button disabled class="w-full py-3.5 rounded-lg bg-neutral-200 text-neutral-500 text-xs font-semibold cursor-not-allowed">Non più disponibile</button>`;
+      } else if (arrivo) {
+        statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold';
+        statoEl.innerText = 'IN ARRIVO';
+        ctaEl.innerHTML = `
+          <button disabled class="w-full py-3.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-mono-tech font-bold uppercase tracking-wider cursor-default">
+            In arrivo in archivio
+          </button>
+          <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-semibold text-center transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>Prenota / Chiedi su WhatsApp</span>
+          </a>
+        `;
       } else {
         statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-[#1DB954]/15 text-[#15803d] font-bold';
         statoEl.innerText = 'DISPONIBILE';
@@ -600,6 +621,30 @@
       griglia.innerHTML = filtrate.map((m, idx) => {
         const codice = m.codice || `C90 / ${String(tutteLeMaglie.length - idx).padStart(3, '0')}`;
         const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 1) ? m.immagini.length : 0;
+        const arrivo = isInArrivo(m);
+        const prezzoLabel = Number(m.prezzo) > 0 ? `€${Number(m.prezzo).toFixed(2)}` : (arrivo ? 'PROSSIMAMENTE' : '€0.00');
+
+        let ctaCard = `
+          <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+            <span>Acquista su Vinted</span>
+            <span>↗</span>
+          </a>
+        `;
+
+        if (m.venduta) {
+          ctaCard = `
+            <button disabled class="w-full py-2.5 rounded-lg bg-neutral-200 text-neutral-500 text-xs font-semibold cursor-not-allowed">
+              Venduta
+            </button>
+          `;
+        } else if (arrivo) {
+          ctaCard = `
+            <button onclick="apriModale(${m.id})" class="w-full py-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-mono-tech font-bold uppercase tracking-wider text-center transition">
+              In arrivo
+            </button>
+          `;
+        }
+
         return `
           <article class="group flex flex-col">
             <div onclick="apriModale(${m.id})" class="cursor-pointer relative aspect-[4/5] bg-[#EFEFEF] rounded-lg overflow-hidden mb-2.5 sm:mb-4">
@@ -617,33 +662,28 @@
                 </span>
               ` : ''}
 
-              <!-- Badge Venduta -->
+              <!-- Badge Venduta / In Arrivo -->
               ${m.venduta ? `
                 <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-[#111111] text-white text-[9px] sm:text-[10px] font-mono-tech tracking-widest uppercase px-2 py-0.5 sm:px-3 sm:py-1 rounded">
                   VENDUTA
                 </span>
-              ` : ''}
+              ` : (arrivo ? `
+                <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-400 text-black text-[9px] sm:text-[10px] font-mono-tech font-bold tracking-widest uppercase px-2 py-0.5 sm:px-3 sm:py-1 rounded shadow-sm">
+                  IN ARRIVO
+                </span>
+              ` : '')}
             </div>
 
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-neutral-400 mb-0.5 sm:mb-1">
               <span class="truncate pr-1">${codice}</span>
-              <span class="text-black font-bold text-xs sm:text-sm shrink-0">€${Number(m.prezzo).toFixed(2)}</span>
+              <span class="${arrivo && Number(m.prezzo) <= 0 ? 'text-amber-700 text-[10px]' : 'text-black text-xs sm:text-sm'} font-bold shrink-0">${prezzoLabel}</span>
             </div>
 
             <h3 onclick="apriModale(${m.id})" class="cursor-pointer font-bold text-sm sm:text-lg text-[#111111] leading-snug mb-1 line-clamp-2 hover:underline">${m.titolo}</h3>
             <p class="hidden sm:block text-xs text-neutral-500 line-clamp-2 mb-4 flex-grow">${m.descrizione || ''}</p>
             <div class="flex-grow sm:hidden mb-2"></div>
 
-            ${m.venduta ? `
-              <button disabled class="w-full py-2.5 rounded-lg bg-neutral-200 text-neutral-500 text-xs font-semibold cursor-not-allowed">
-                Venduta
-              </button>
-            ` : `
-              <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
-                <span>Acquista su Vinted</span>
-                <span>↗</span>
-              </a>
-            `}
+            ${ctaCard}
           </article>
         `;
       }).join('');

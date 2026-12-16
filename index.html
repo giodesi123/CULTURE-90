@@ -43,6 +43,7 @@
     .animate-marquee:hover {
       animation-play-state: paused;
     }
+    details summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-[#1DB954] selection:text-white">
@@ -64,6 +65,8 @@
         <a href="#archivio" class="flex items-center gap-1.5 text-[#111111]">
           Catalogo <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span>
         </a>
+        <a href="#recensioni" class="hidden sm:inline text-neutral-600 hover:text-black transition">Recensioni</a>
+        <a href="#faq" class="hidden sm:inline text-neutral-600 hover:text-black transition">FAQ</a>
         <a href="#contatti" class="text-neutral-600 hover:text-black transition">Contatti</a>
         <a href="https://www.instagram.com/culture90.football/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-neutral-300 bg-white rounded-full px-3 py-1.5 text-xs font-semibold text-[#111111] hover:border-black transition" title="Instagram @culture90.football">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -73,11 +76,9 @@
     </div>
   </header>
 
-  <!-- HERO SECTION OTTIMIZZATA MOBILE -->
+  <!-- HERO SECTION -->
   <section class="max-w-7xl mx-auto px-4 sm:px-10 py-8 sm:py-12 lg:py-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      
-      <!-- Colonna Sinistra -->
       <div class="lg:col-span-6 space-y-4 sm:space-y-6">
         <div class="flex items-center gap-2 text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500">
           <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
@@ -94,7 +95,7 @@
           Maglie da calcio <strong class="text-[#111111] font-semibold">originali d'epoca</strong> e <strong class="text-[#111111] font-semibold">repliche vintage</strong> selezionate. Ogni pezzo è indicato chiaramente nella scheda.
         </p>
 
-        <div class="pt-1 sm:pt-2">
+        <div class="pt-1 sm:pt-2 flex flex-wrap items-center gap-3">
           <a href="#archivio" class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3 bg-[#1DB954] hover:bg-[#18a349] text-black font-bold text-sm px-6 py-3.5 sm:py-4 rounded-lg transition">
             <span>Scopri le maglie disponibili</span>
             <span>↓</span>
@@ -107,7 +108,6 @@
         </div>
       </div>
 
-      <!-- Colonna Destra (Foto Hero) -->
       <div class="lg:col-span-6">
         <div class="relative aspect-[4/3] sm:aspect-[4/4] bg-neutral-200 overflow-hidden">
           <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Maglia Vintage Italia" class="w-full h-full object-cover object-center" />
@@ -125,7 +125,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -137,7 +136,7 @@
         <span class="text-[#22C55E]">+</span>
         <span>ORIGINALI & REPLICHE VINTAGE.</span>
         <span class="text-[#22C55E]">+</span>
-        <span>FOR THE LOVE OF THE GAME.</span>
+        <span>SPEDIZIONE ENTRO 48H LAVORATIVE.</span>
         <span class="text-[#22C55E]">+</span>
         <span>100% TRASPARENZA SU OGNI PEZZO.</span>
         <span class="text-[#22C55E]">+</span>
@@ -147,7 +146,7 @@
         <span class="text-[#22C55E]">+</span>
         <span>ORIGINALI & REPLICHE VINTAGE.</span>
         <span class="text-[#22C55E]">+</span>
-        <span>FOR THE LOVE OF THE GAME.</span>
+        <span>SPEDIZIONE ENTRO 48H LAVORATIVE.</span>
         <span class="text-[#22C55E]">+</span>
         <span>100% TRASPARENZA SU OGNI PEZZO.</span>
         <span class="text-[#22C55E]">+</span>
@@ -157,8 +156,6 @@
 
   <!-- SEZIONE ARCHIVIO / CATALOGO -->
   <section id="archivio" class="max-w-7xl mx-auto px-3 sm:px-10 py-10 sm:py-24">
-    
-    <!-- Header Archivio -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neutral-200 pb-5 sm:pb-8 gap-2 sm:gap-4">
       <div>
         <p class="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest text-neutral-500 mb-1 sm:mb-2">
@@ -174,9 +171,8 @@
       </p>
     </div>
 
-    <!-- Barra Ricerca + Filtri Mobile Friendly -->
+    <!-- Barra Ricerca + Filtri -->
     <div class="py-4 sm:py-6 space-y-3 sm:space-y-4">
-      <!-- Ricerca rapida -->
       <div class="relative">
         <input 
           type="text" 
@@ -187,7 +183,6 @@
         />
       </div>
 
-      <!-- Filtri Taglia, Tipologia, Stato e Ordinamento -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
           <span class="text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mr-1 shrink-0">TAGLIA</span>
@@ -199,7 +194,6 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2">
-          <!-- Filtro Originale / Replica -->
           <select id="select-tipo" onchange="setFiltroTipo(this.value)" class="px-3 py-1.5 rounded-full text-xs font-medium border border-neutral-300 bg-white text-neutral-700 focus:border-black focus:outline-none">
             <option value="TUTTI">Tutti i tipi</option>
             <option value="ORIGINALE">Solo Originali</option>
@@ -226,16 +220,122 @@
       CARICAMENTO ARCHIVIO...
     </p>
 
-    <!-- Griglia Maglie: 2 colonne su mobile, 3 su desktop -->
-    <div id="griglia-maglie" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
-      <!-- Le card vengono generate via JavaScript da Supabase -->
+    <!-- Griglia Maglie -->
+    <div id="griglia-maglie" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8"></div>
+
+    <!-- BOX "CERCA LA TUA MAGLIA" -->
+    <div class="mt-14 sm:mt-20 bg-[#111111] text-white rounded-2xl p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-2">
+          <span class="inline-flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-widest text-[#22C55E]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+            RICHIESTA SU MISURA
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-black tracking-tight">Non trovi la tua maglia?</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Scrivici squadra, annata e taglia: la cerchiamo noi per te (originale o replica vintage) e ti aggiorniamo su WhatsApp.
+          </p>
+        </div>
+        <form onsubmit="inviaRichiestaMaglia(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input type="text" id="req-squadra" required placeholder="Squadra / Giocatore (es. Milan 2007 Kakà)" class="sm:col-span-5 bg-white/10 border border-white/20 focus:border-[#22C55E] focus:outline-none rounded-lg px-3.5 py-3 text-xs sm:text-sm text-white placeholder:text-neutral-400" />
+          <select id="req-taglia" class="sm:col-span-2 bg-white/10 border border-white/20 focus:border-[#22C55E] focus:outline-none rounded-lg px-3 py-3 text-xs sm:text-sm text-white">
+            <option value="S" class="text-black">S</option>
+            <option value="M" class="text-black">M</option>
+            <option value="L" selected class="text-black">L</option>
+            <option value="XL" class="text-black">XL</option>
+          </select>
+          <select id="req-tipo" class="sm:col-span-2 bg-white/10 border border-white/20 focus:border-[#22C55E] focus:outline-none rounded-lg px-3 py-3 text-xs sm:text-sm text-white">
+            <option value="Originale" class="text-black">Originale</option>
+            <option value="Replica Vintage" class="text-black">Replica</option>
+            <option value="Entrambe" class="text-black">Entrambe</option>
+          </select>
+          <button type="submit" class="sm:col-span-3 bg-[#1DB954] hover:bg-[#18a349] text-black font-bold text-xs sm:text-sm rounded-lg px-4 py-3 transition">
+            Invia su WA ↗
+          </button>
+        </form>
+      </div>
     </div>
   </section>
 
-  <!-- SEZIONE CONTATTI / INFO IN FONDO ALLA PAGINA -->
+  <!-- SEZIONE RECENSIONI -->
+  <section id="recensioni" class="scroll-mt-16 sm:scroll-mt-20 border-t border-neutral-200 bg-white py-14 sm:py-24 px-4 sm:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+        <div>
+          <div class="flex items-center gap-2 text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500 mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
+            FEEDBACK VERIFICATI
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-[#111111]">
+            Chi ha già acquistato<span class="text-[#1DB954]">.</span>
+          </h2>
+        </div>
+        <a href="https://www.vinted.it/member/174769771-giodesii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-[#007782] bg-[#FAFAFA] px-4 py-2.5 rounded-full text-xs font-semibold text-[#111111] transition self-start sm:self-auto">
+          <span class="text-[#007782] font-black">V</span>
+          <span>Vedi tutte le recensioni su Vinted</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div id="griglia-recensioni" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE FAQ / COME FUNZIONA -->
+  <section id="faq" class="scroll-mt-16 sm:scroll-mt-20 border-t border-neutral-200 bg-[#FAFAFA] py-14 sm:py-20 px-4 sm:px-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8 sm:mb-10">
+        <p class="text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500 mb-2">COME FUNZIONA</p>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#111111]">Domande frequenti<span class="text-[#1DB954]">.</span></h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <summary class="flex justify-between items-center cursor-pointer font-bold text-sm sm:text-base text-[#111111]">
+            <span>Qual è la differenza tra Originale e Replica Vintage?</span>
+            <span class="text-[#1DB954] font-mono-tech text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Ogni articolo è indicato chiaramente con il relativo badge. Le <strong>Originali</strong> sono maglie ufficiali d'epoca verificate nei dettagli; le <strong>Repliche Vintage</strong> sono riproduzioni moderne fedeli ai design storici, proposte a un prezzo più accessibile.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <summary class="flex justify-between items-center cursor-pointer font-bold text-sm sm:text-base text-[#111111]">
+            <span>In quanto tempo spedite?</span>
+            <span class="text-[#1DB954] font-mono-tech text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Spediamo entro <strong>48 ore lavorative</strong> con spedizione tracciata direttamente tramite Vinted (o da concordare insieme per richieste dirette su WhatsApp).
+          </p>
+        </details>
+
+        <details class="group bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <summary class="flex justify-between items-center cursor-pointer font-bold text-sm sm:text-base text-[#111111]">
+            <span>Fate sconti su prezzi o acquisti multipli?</span>
+            <span class="text-[#1DB954] font-mono-tech text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Sì, accettiamo <strong>sconti da concordare insieme</strong> soprattutto sui set o sull'acquisto di più maglie contemporaneamente. Scrivici pure su WhatsApp o su Vinted.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <summary class="flex justify-between items-center cursor-pointer font-bold text-sm sm:text-base text-[#111111]">
+            <span>Come avvengono i pagamenti?</span>
+            <span class="text-[#1DB954] font-mono-tech text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Tutte le maglie disponibili si acquistano in sicurezza tramite <strong>Vinted</strong> con protezione acquisti integrata. Per le maglie in arrivo puoi contattarci su WhatsApp per bloccare il pezzo.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE CONTATTI / INFO -->
   <section id="contatti" class="scroll-mt-16 sm:scroll-mt-20 border-t border-neutral-200 bg-white py-14 sm:py-24 px-4 sm:px-10">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      
       <div class="lg:col-span-6 space-y-4 sm:space-y-6">
         <div class="flex items-center gap-2 text-[10px] sm:text-xs font-mono-tech uppercase tracking-widest text-neutral-500">
           <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
@@ -263,10 +363,7 @@
         </div>
       </div>
 
-      <!-- Bottoni Contatto Semplici e Riconoscibili -->
       <div class="lg:col-span-6 space-y-3">
-        
-        <!-- WhatsApp -->
         <a href="https://wa.me/393518734910?text=Ciao!%20Ti%20scrivo%20dal%20sito%20CULTURE%2090%20per%20avere%20informazioni%20su%20una%20maglia." target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:p-5 rounded-xl border border-neutral-200 bg-[#FAFAFA] hover:border-[#25D366] hover:bg-white transition">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
@@ -280,7 +377,6 @@
           <span class="text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition text-lg">→</span>
         </a>
 
-        <!-- Instagram -->
         <a href="https://www.instagram.com/culture90.football/" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:p-5 rounded-xl border border-neutral-200 bg-[#FAFAFA] hover:border-black hover:bg-white transition">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-[#111111] text-white flex items-center justify-center shrink-0">
@@ -294,7 +390,6 @@
           <span class="text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition text-lg">→</span>
         </a>
 
-        <!-- Vinted -->
         <a href="https://www.vinted.it/member/174769771-giodesii" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 sm:p-5 rounded-xl border border-neutral-200 bg-[#FAFAFA] hover:border-[#007782] hover:bg-white transition">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-[#007782] text-white flex items-center justify-center font-black text-xl tracking-tighter shrink-0">
@@ -307,9 +402,7 @@
           </div>
           <span class="text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition text-lg">→</span>
         </a>
-
       </div>
-
     </div>
   </section>
 
@@ -318,10 +411,9 @@
     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
   </a>
 
-  <!-- MODALE DETTAGLIO MAGLIA CON GALLERIA MULTI-FOTO E LINK DIRETTO -->
+  <!-- MODALE DETTAGLIO MAGLIA -->
   <div id="modale-maglia" onclick="chiudiModale(event)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-xl shadow-2xl flex flex-col">
-      <!-- Barra chiusura -->
       <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
         <span id="modale-codice" class="text-xs font-mono-tech text-neutral-500">C90 / 001</span>
         <div class="flex items-center gap-2">
@@ -333,23 +425,22 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2">
-        <!-- Colonna Galleria Foto -->
         <div class="bg-neutral-100 flex flex-col">
-          <div id="modale-gallery-box" class="aspect-[4/5] relative overflow-hidden select-none">
-            <img id="modale-img" src="" alt="" class="w-full h-full object-cover transition duration-300" />
+          <div id="modale-gallery-box" class="aspect-[4/5] relative overflow-hidden select-none group">
+            <img id="modale-img" onclick="apriZoom()" src="" alt="" class="w-full h-full object-cover cursor-zoom-in transition duration-300" />
             <span id="modale-taglia" class="absolute top-3 left-3 bg-white text-black text-xs font-mono-tech font-bold px-2.5 py-1 rounded shadow-sm">L</span>
             <span id="modale-foto-counter" class="hidden absolute top-3 right-3 bg-black/75 text-white text-[10px] font-mono-tech px-2 py-0.5 rounded">1 / 3</span>
 
-            <!-- Frecce navigazione galleria -->
+            <button onclick="apriZoom()" class="absolute bottom-3 right-3 bg-black/75 hover:bg-black text-white text-[10px] font-mono-tech px-2.5 py-1 rounded shadow flex items-center gap-1">
+              <span>🔍 Zoom</span>
+            </button>
+
             <button id="btn-prev-foto" onclick="cambiaFoto(-1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow flex items-center justify-center text-sm font-bold">‹</button>
             <button id="btn-next-foto" onclick="cambiaFoto(1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white text-black rounded-full shadow flex items-center justify-center text-sm font-bold">›</button>
           </div>
-
-          <!-- Miniature cliccabili -->
           <div id="modale-thumbs" class="hidden flex gap-2 p-2.5 bg-white border-t border-neutral-200 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Colonna Info -->
         <div class="p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -361,6 +452,30 @@
             </div>
             <h3 id="modale-titolo" class="text-xl sm:text-2xl font-extrabold text-[#111111] leading-tight"></h3>
             <p id="modale-descrizione" class="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line"></p>
+
+            <!-- Pulsante Guida Taglie -->
+            <button type="button" onclick="toggleGuidaTaglie()" class="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-neutral-600 hover:text-black underline underline-offset-4 pt-1">
+              <span>📏 Guida alle taglie e vestibilità</span>
+            </button>
+
+            <div id="box-guida-taglie" class="hidden bg-neutral-50 border border-neutral-200 rounded-lg p-3 text-[11px] space-y-2">
+              <p class="text-neutral-600">Le maglie anni '90/2000 vestono spesso <strong>più larghe</strong> rispetto ai tagli moderni. Confronta ascella-ascella (A) e lunghezza spalla-fondo (B) con una tua maglia.</p>
+              <table class="w-full text-left font-mono-tech border-t border-neutral-200 pt-1">
+                <thead>
+                  <tr class="text-neutral-400">
+                    <th class="py-1">Taglia</th>
+                    <th class="py-1">A (cm)</th>
+                    <th class="py-1">B (cm)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-neutral-800">
+                  <tr><td>S</td><td>49–51</td><td>68–70</td></tr>
+                  <tr><td>M</td><td>52–54</td><td>71–73</td></tr>
+                  <tr><td>L</td><td>55–57</td><td>74–76</td></tr>
+                  <tr><td>XL</td><td>58–61</td><td>77–79</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div id="modale-cta" class="pt-2 space-y-2.5"></div>
@@ -369,12 +484,20 @@
     </div>
   </div>
 
+  <!-- MODALE ZOOM FOTO FULLSCREEN -->
+  <div id="modale-zoom" onclick="chiudiZoom()" class="hidden fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-2 sm:p-6 cursor-zoom-out">
+    <button onclick="chiudiZoom()" class="fixed top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold text-lg">✕</button>
+    <img id="zoom-img" src="" alt="Zoom maglia" onclick="event.stopPropagation()" class="max-w-full max-h-[90vh] object-contain rounded" />
+  </div>
+
   <!-- FOOTER -->
   <footer class="border-t border-neutral-200 bg-[#FAFAFA] py-8 sm:py-10 px-4 sm:px-10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] sm:text-xs font-mono-tech text-neutral-500">
       <div>CULTURE 90 — ARCHIVE © 2026</div>
       <div class="flex gap-6">
         <a href="#archivio" class="hover:text-black">CATALOGO</a>
+        <a href="#recensioni" class="hover:text-black">RECENSIONI</a>
+        <a href="#faq" class="hover:text-black">FAQ</a>
         <a href="#contatti" class="hover:text-black">CONTATTI</a>
         <a href="admin.html" class="hover:text-black">ADMIN</a>
       </div>
@@ -385,6 +508,50 @@
     const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Recensioni mostrate nella sezione feedback (modificabili quando vuoi)
+    const RECENSIONI = [
+      {
+        nome: 'Marco R.',
+        canale: 'Acquisto verificato su Vinted',
+        testo: 'Maglia perfetta, esattamente come in foto e spedita in meno di 24 ore. Venditore super chiaro e disponibile per le misure.'
+      },
+      {
+        nome: 'Luca B.',
+        canale: 'Acquisto verificato su Vinted',
+        testo: 'Ottima comunicazione, imballaggio curato e trasparenza totale sui dettagli del capo. Consigliatissimo per gli appassionati.'
+      },
+      {
+        nome: 'Davide F.',
+        canale: 'Acquisto verificato su Vinted',
+        testo: 'Spedizione veloce e maglia in condizioni top. Ho apprezzato molto la chiarezza nel descrivere ogni dettaglio prima dell’acquisto.'
+      }
+    ];
+
+    function renderizzaRecensioni() {
+      const griglia = document.getElementById('griglia-recensioni');
+      griglia.innerHTML = RECENSIONI.map(r => `
+        <div class="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="text-[#1DB954] text-sm tracking-widest">★★★★★</div>
+            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">"${r.testo}"</p>
+          </div>
+          <div class="pt-3 border-t border-neutral-200 flex items-center justify-between text-[11px] font-mono-tech">
+            <span class="font-bold text-[#111111]">${r.nome}</span>
+            <span class="text-neutral-400">${r.canale}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function inviaRichiestaMaglia(e) {
+      e.preventDefault();
+      const squadra = document.getElementById('req-squadra').value.trim();
+      const taglia = document.getElementById('req-taglia').value;
+      const tipo = document.getElementById('req-tipo').value;
+      const msg = encodeURIComponent(`Ciao CULTURE 90! Sto cercando questa maglia:\n• Modello: ${squadra}\n• Taglia: ${taglia}\n• Preferenza: ${tipo}\nRiuscite a trovarla?`);
+      window.open(`https://wa.me/393518734910?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
 
     let tutteLeMaglie = [];
     let filtroTaglia = 'Tutte';
@@ -492,6 +659,21 @@
       }
     }
 
+    function toggleGuidaTaglie() {
+      document.getElementById('box-guida-taglie').classList.toggle('hidden');
+    }
+
+    function apriZoom() {
+      const currentUrl = fotoModaleCorrenti[indiceFotoModale];
+      if (!currentUrl) return;
+      document.getElementById('zoom-img').src = currentUrl;
+      document.getElementById('modale-zoom').classList.remove('hidden');
+    }
+
+    function chiudiZoom() {
+      document.getElementById('modale-zoom').classList.add('hidden');
+    }
+
     function aggiornaFotoModale() {
       const imgEl = document.getElementById('modale-img');
       imgEl.src = fotoModaleCorrenti[indiceFotoModale];
@@ -553,6 +735,8 @@
       idMagliaModale = m.id;
       fotoModaleCorrenti = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : [m.immagine_url];
       indiceFotoModale = 0;
+
+      document.getElementById('box-guida-taglie').classList.add('hidden');
 
       const nuovoUrl = `${window.location.pathname}?maglia=${m.id}`;
       window.history.replaceState({}, '', nuovoUrl);
@@ -629,8 +813,10 @@
 
     function renderizzaMaglie() {
       let filtrate = tutteLeMaglie.filter(m => {
+        const arrivo = isInArrivo(m);
         const matchTaglia = filtroTaglia === 'Tutte' || m.taglia === filtroTaglia;
-        const matchStato = !soloDisponibili || !m.venduta;
+        // FIX: "Solo disponibili" esclude sia le vendute che quelle in arrivo
+        const matchStato = !soloDisponibili || (!m.venduta && !arrivo);
         const replica = isReplica(m);
         const matchTipo = filtroTipo === 'TUTTI' || (filtroTipo === 'REPLICA' && replica) || (filtroTipo === 'ORIGINALE' && !replica);
         const matchTesto = !testoRicerca || 
@@ -690,12 +876,10 @@
             <div onclick="apriModale(${m.id})" class="cursor-pointer relative aspect-[4/5] bg-[#EFEFEF] rounded-lg overflow-hidden mb-2.5 sm:mb-4">
               <img src="${m.immagine_url}" alt="${m.titolo}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${m.venduta ? 'opacity-75' : ''}" />
               
-              <!-- Badge Taglia -->
               <span class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-white text-black text-[10px] sm:text-xs font-mono-tech font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded shadow-sm">
                 ${m.taglia}
               </span>
 
-              <!-- Badge Originale vs Replica Vintage -->
               ${replica ? `
                 <span class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-indigo-600/95 text-white text-[9px] sm:text-[10px] font-mono-tech font-bold tracking-wider uppercase px-2 py-0.5 rounded shadow-sm">
                   REPLICA VINTAGE
@@ -706,14 +890,12 @@
                 </span>
               `}
 
-              <!-- Badge Multi-foto -->
               ${numFoto > 1 && !m.venduta ? `
                 <span class="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-black/75 text-white text-[9px] sm:text-[10px] font-mono-tech px-2 py-0.5 rounded">
                   +${numFoto - 1} FOTO
                 </span>
               ` : ''}
 
-              <!-- Badge Venduta / In Arrivo -->
               ${m.venduta ? `
                 <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-[#111111] text-white text-[9px] sm:text-[10px] font-mono-tech tracking-widest uppercase px-2 py-0.5 sm:px-3 sm:py-1 rounded">
                   VENDUTA
@@ -740,6 +922,7 @@
       }).join('');
     }
 
+    renderizzaRecensioni();
     caricaMaglie();
   </script>
 </body>

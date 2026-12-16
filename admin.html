@@ -144,11 +144,88 @@
     </div>
   </div>
 
+  <!-- MODALE MODIFICA MAGLIA -->
+  <div id="modale-edit" onclick="chiudiEdit(event)" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-lg border border-neutral-200 p-5 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex justify-between items-center border-b border-neutral-200 pb-3 mb-4">
+        <h3 class="text-lg font-bold">Modifica maglia</h3>
+        <button onclick="chiudiEdit()" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-black hover:text-white text-sm font-bold transition">✕</button>
+      </div>
+
+      <form onsubmit="salvaModifica(event)" class="space-y-4">
+        <input type="hidden" id="edit-id" />
+
+        <div>
+          <label class="block text-xs font-mono-tech uppercase mb-1">Titolo</label>
+          <input type="text" id="edit-titolo" required class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-mono-tech uppercase mb-1">Taglia</label>
+            <select id="edit-taglia" class="w-full border border-neutral-300 px-2 py-2 text-sm bg-white">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono-tech uppercase mb-1">Prezzo (€)</label>
+            <input type="number" step="0.01" id="edit-prezzo" class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono-tech uppercase mb-1">Codice base</label>
+            <input type="text" id="edit-codice" class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-mono-tech uppercase mb-1">Tipologia</label>
+            <select id="edit-tipo" class="w-full border border-neutral-300 px-2 py-2 text-sm bg-white">
+              <option value="ORIGINALE">✓ Originale</option>
+              <option value="REPLICA">Replica Vintage</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono-tech uppercase mb-1">Stato</label>
+            <select id="edit-stato" onchange="aggiornaVisibilitaLinkEdit()" class="w-full border border-neutral-300 px-2 py-2 text-sm bg-white">
+              <option value="DISPONIBILE">Disponibile</option>
+              <option value="IN_ARRIVO">In arrivo</option>
+              <option value="VENDUTA">Venduta</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="edit-box-vinted">
+          <label class="block text-xs font-mono-tech uppercase mb-1">Link Vinted</label>
+          <input type="url" id="edit-link" placeholder="https://www.vinted.it/items/..." class="w-full border border-neutral-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono-tech uppercase mb-1">Descrizione & Misure</label>
+          <textarea id="edit-descrizione" rows="3" class="w-full border border-neutral-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="chiudiEdit()" class="flex-1 py-2.5 border border-neutral-300 text-xs font-mono-tech uppercase font-bold">
+            Annulla
+          </button>
+          <button type="submit" id="btn-salva-edit" class="flex-1 py-2.5 bg-[#1DB954] hover:bg-[#18a349] text-black text-xs font-mono-tech uppercase font-bold">
+            Salva modifiche
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let maglieAdminCache = [];
     let isInArrivo = false;
     let tipoMaglia = 'ORIGINALE';
 
@@ -352,13 +429,13 @@
 
     async function caricaListaAdmin() {
       const { data } = await sb.from('maglie').select('*').order('created_at', { ascending: false });
-      const lista = data || [];
+      maglieAdminCache = data || [];
       
-      const prossimoNumero = String(lista.length + 1).padStart(3, '0');
+      const prossimoNumero = String(maglieAdminCache.length + 1).padStart(3, '0');
       document.getElementById('codice').value = `C90 / ${prossimoNumero}`;
 
       const container = document.getElementById('lista-admin');
-      container.innerHTML = lista.map(m => {
+      container.innerHTML = maglieAdminCache.map(m => {
         const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini.length : 1;
         const inArrivo = !m.venduta && (!m.link_vinted || m.link_vinted === 'IN_ARRIVO');
         const isReplica = m.codice && m.codice.toUpperCase().includes('REPLICA');
@@ -384,6 +461,9 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 self-end sm:self-center">
+              <button onclick="apriEdit(${m.id})" class="px-3 py-1.5 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-mono-tech">
+                Modifica
+              </button>
               ${inArrivo ? `
                 <button onclick="rendiDisponibile(${m.id}, ${Number(m.prezzo) || 0})" class="px-3 py-1.5 bg-[#1DB954] text-black font-bold text-xs font-mono-tech">
                   Rendi Disponibile
@@ -399,6 +479,80 @@
           </div>
         `;
       }).join('');
+    }
+
+    function apriEdit(id) {
+      const m = maglieAdminCache.find(item => item.id === id);
+      if (!m) return;
+
+      const isReplica = m.codice && m.codice.toUpperCase().includes('REPLICA');
+      const codicePulito = (m.codice || '').replace(/\s*·\s*(ORIGINALE|REPLICA)/gi, '').trim();
+      const inArrivo = !m.venduta && (!m.link_vinted || m.link_vinted === 'IN_ARRIVO');
+
+      document.getElementById('edit-id').value = m.id;
+      document.getElementById('edit-titolo').value = m.titolo || '';
+      document.getElementById('edit-taglia').value = m.taglia || 'L';
+      document.getElementById('edit-prezzo').value = Number(m.prezzo) > 0 ? m.prezzo : '';
+      document.getElementById('edit-codice').value = codicePulito;
+      document.getElementById('edit-tipo').value = isReplica ? 'REPLICA' : 'ORIGINALE';
+      document.getElementById('edit-stato').value = m.venduta ? 'VENDUTA' : (inArrivo ? 'IN_ARRIVO' : 'DISPONIBILE');
+      document.getElementById('edit-link').value = (m.link_vinted && m.link_vinted !== 'IN_ARRIVO') ? m.link_vinted : '';
+      document.getElementById('edit-descrizione').value = m.descrizione || '';
+
+      aggiornaVisibilitaLinkEdit();
+      document.getElementById('modale-edit').classList.remove('hidden');
+    }
+
+    function aggiornaVisibilitaLinkEdit() {
+      const stato = document.getElementById('edit-stato').value;
+      const boxVinted = document.getElementById('edit-box-vinted');
+      if (stato === 'IN_ARRIVO') {
+        boxVinted.classList.add('hidden');
+      } else {
+        boxVinted.classList.remove('hidden');
+      }
+    }
+
+    function chiudiEdit() {
+      document.getElementById('modale-edit').classList.add('hidden');
+    }
+
+    async function salvaModifica(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-salva-edit');
+      btn.disabled = true;
+      btn.innerText = 'Salvataggio...';
+
+      const id = Number(document.getElementById('edit-id').value);
+      const stato = document.getElementById('edit-stato').value;
+      const tipo = document.getElementById('edit-tipo').value;
+      const codiceBase = document.getElementById('edit-codice').value.trim();
+      const codiceFinale = codiceBase ? `${codiceBase} · ${tipo}` : tipo;
+      const prezzoVal = parseFloat(document.getElementById('edit-prezzo').value);
+      const linkVal = stato === 'IN_ARRIVO'
+        ? 'IN_ARRIVO'
+        : (document.getElementById('edit-link').value.trim() || 'IN_ARRIVO');
+
+      const { error } = await sb.from('maglie').update({
+        titolo: document.getElementById('edit-titolo').value.trim(),
+        taglia: document.getElementById('edit-taglia').value,
+        prezzo: isNaN(prezzoVal) ? 0 : prezzoVal,
+        codice: codiceFinale,
+        descrizione: document.getElementById('edit-descrizione').value.trim(),
+        link_vinted: linkVal,
+        venduta: stato === 'VENDUTA'
+      }).eq('id', id);
+
+      btn.disabled = false;
+      btn.innerText = 'Salva modifiche';
+
+      if (error) {
+        alert('Errore durante il salvataggio: ' + error.message);
+        return;
+      }
+
+      chiudiEdit();
+      caricaListaAdmin();
     }
 
     async function rendiDisponibile(id, prezzoAttuale) {
@@ -427,7 +581,23 @@
     }
 
     async function eliminaMaglia(id) {
-      if (!confirm('Vuoi eliminare definitivamente questa maglia?')) return;
+      if (!confirm('Vuoi eliminare definitivamente questa maglia e le sue foto dallo Storage?')) return;
+
+      const m = maglieAdminCache.find(item => item.id === id);
+      if (m) {
+        const urls = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : (m.immagine_url ? [m.immagine_url] : []);
+        const pathsToRemove = urls
+          .map(url => {
+            const parts = url.split('/foto-maglie/');
+            return parts.length > 1 ? decodeURIComponent(parts[1].split('?')[0]) : null;
+          })
+          .filter(Boolean);
+
+        if (pathsToRemove.length > 0) {
+          await sb.storage.from('foto-maglie').remove(pathsToRemove);
+        }
+      }
+
       await sb.from('maglie').delete().eq('id', id);
       caricaListaAdmin();
     }

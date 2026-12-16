@@ -51,17 +51,33 @@
         <form onsubmit="aggiungiMaglia(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           
           <!-- Selettore Stato: Disponibile vs In Arrivo -->
-          <div class="sm:col-span-2 bg-neutral-50 border border-neutral-200 p-3.5 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-lg flex flex-col justify-between gap-2.5">
             <div>
-              <span class="block text-xs font-mono-tech uppercase font-bold text-[#111111]">Stato articolo</span>
-              <span class="text-[11px] text-neutral-500">Seleziona "In arrivo" per maglie provvisorie senza link Vinted.</span>
+              <span class="block text-xs font-mono-tech uppercase font-bold text-[#111111]">Stato disponibilità</span>
+              <span class="text-[11px] text-neutral-500">In arrivo = senza link Vinted.</span>
             </div>
             <div class="flex gap-2">
-              <button type="button" id="btn-mode-disp" onclick="setModalitaInArrivo(false)" class="px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#111111] text-white transition">
-                Disponibile ora
+              <button type="button" id="btn-mode-disp" onclick="setModalitaInArrivo(false)" class="flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#111111] text-white transition">
+                Disponibile
               </button>
-              <button type="button" id="btn-mode-arrivo" onclick="setModalitaInArrivo(true)" class="px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition">
-                In arrivo (Provvisoria)
+              <button type="button" id="btn-mode-arrivo" onclick="setModalitaInArrivo(true)" class="flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition">
+                In arrivo
+              </button>
+            </div>
+          </div>
+
+          <!-- Selettore Autenticità: Originale vs Replica Vintage -->
+          <div class="bg-neutral-50 border border-neutral-200 p-3.5 rounded-lg flex flex-col justify-between gap-2.5">
+            <div>
+              <span class="block text-xs font-mono-tech uppercase font-bold text-[#111111]">Tipologia maglia</span>
+              <span class="text-[11px] text-neutral-500">Mostra il badge chiaro sul sito.</span>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="btn-tipo-orig" onclick="setTipoMaglia('ORIGINALE')" class="flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#1DB954] text-black transition">
+                ✓ Originale
+              </button>
+              <button type="button" id="btn-tipo-rep" onclick="setTipoMaglia('REPLICA')" class="flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition">
+                Replica Vintage
               </button>
             </div>
           </div>
@@ -93,7 +109,7 @@
 
           <div class="sm:col-span-2">
             <label class="block text-xs font-mono-tech uppercase mb-1">Descrizione & Misure</label>
-            <textarea id="descrizione" rows="2" placeholder="Condizioni 9/10, originale dell'epoca. Misure: ascella-ascella 55cm, lunghezza 73cm." class="w-full border border-neutral-300 px-3 py-2 text-sm"></textarea>
+            <textarea id="descrizione" rows="2" placeholder="Condizioni 9/10. Misure: ascella-ascella 55cm, lunghezza 73cm." class="w-full border border-neutral-300 px-3 py-2 text-sm"></textarea>
           </div>
 
           <div id="box-vinted">
@@ -134,6 +150,20 @@
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let isInArrivo = false;
+    let tipoMaglia = 'ORIGINALE';
+
+    function setTipoMaglia(tipo) {
+      tipoMaglia = tipo;
+      const btnOrig = document.getElementById('btn-tipo-orig');
+      const btnRep = document.getElementById('btn-tipo-rep');
+      if (tipo === 'REPLICA') {
+        btnRep.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-indigo-600 text-white transition';
+        btnOrig.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
+      } else {
+        btnOrig.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#1DB954] text-black transition';
+        btnRep.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
+      }
+    }
 
     function setModalitaInArrivo(val) {
       isInArrivo = val;
@@ -147,8 +177,8 @@
       const btnSalva = document.getElementById('btn-salva');
 
       if (val) {
-        btnArrivo.className = 'px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-amber-500 text-black transition';
-        btnDisp.className = 'px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
+        btnArrivo.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-amber-500 text-black transition';
+        btnDisp.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
         boxVinted.classList.add('hidden');
         inputVinted.required = false;
         inputVinted.value = '';
@@ -158,8 +188,8 @@
         boxFoto.classList.add('sm:col-span-2');
         btnSalva.innerText = '+ Pubblica come IN ARRIVO';
       } else {
-        btnDisp.className = 'px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#111111] text-white transition';
-        btnArrivo.className = 'px-3.5 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
+        btnDisp.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase bg-[#111111] text-white transition';
+        btnArrivo.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
         boxVinted.classList.remove('hidden');
         inputVinted.required = true;
         inputPrezzo.required = true;
@@ -289,12 +319,14 @@
 
       const prezzoVal = parseFloat(document.getElementById('prezzo').value);
       const linkVal = isInArrivo ? 'IN_ARRIVO' : document.getElementById('link_vinted').value;
+      const codiceBase = document.getElementById('codice').value.trim();
+      const codiceFinale = `${codiceBase} · ${tipoMaglia}`;
 
       const { error: dbErr } = await sb.from('maglie').insert([{
         titolo: document.getElementById('titolo').value,
         taglia: document.getElementById('taglia').value,
         prezzo: isNaN(prezzoVal) ? 0 : prezzoVal,
-        codice: document.getElementById('codice').value,
+        codice: codiceFinale,
         descrizione: document.getElementById('descrizione').value,
         link_vinted: linkVal,
         immagine_url: urlsCaricati[0],
@@ -307,10 +339,11 @@
         status.innerText = 'Errore salvataggio: ' + dbErr.message;
       } else {
         status.innerText = isInArrivo
-          ? `Maglia provvisoria IN ARRIVO pubblicata (${urlsCaricati.length} foto)!`
-          : `Maglia pubblicata con successo (${urlsCaricati.length} foto)!`;
+          ? `Maglia provvisoria IN ARRIVO (${tipoMaglia}) pubblicata!`
+          : `Maglia (${tipoMaglia}) pubblicata con successo!`;
         e.target.reset();
         setModalitaInArrivo(false);
+        setTipoMaglia('ORIGINALE');
         document.getElementById('anteprima-foto').classList.add('hidden');
         document.getElementById('anteprima-foto').innerHTML = '';
         caricaListaAdmin();
@@ -328,6 +361,7 @@
       container.innerHTML = lista.map(m => {
         const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini.length : 1;
         const inArrivo = !m.venduta && (!m.link_vinted || m.link_vinted === 'IN_ARRIVO');
+        const isReplica = m.codice && m.codice.toUpperCase().includes('REPLICA');
 
         let statoHtml = '<span class="text-green-600 font-bold">DISPONIBILE</span>';
         if (m.venduta) {
@@ -336,13 +370,17 @@
           statoHtml = '<span class="text-amber-600 font-bold">IN ARRIVO</span>';
         }
 
+        const tipoBadge = isReplica
+          ? '<span class="text-indigo-600 font-bold">REPLICA VINTAGE</span>'
+          : '<span class="text-neutral-700 font-bold">ORIGINALE</span>';
+
         return `
           <div class="bg-white border border-neutral-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <img src="${m.immagine_url}" class="w-12 h-14 object-cover bg-neutral-100 shrink-0" />
               <div>
                 <div class="font-bold text-sm leading-tight">${m.titolo} <span class="text-xs font-mono-tech text-neutral-400">(${m.taglia})</span></div>
-                <div class="text-xs text-neutral-500 mt-0.5">${Number(m.prezzo) > 0 ? '€' + m.prezzo : 'Prezzo da definire'} · ${numFoto} foto — ${statoHtml}</div>
+                <div class="text-xs text-neutral-500 mt-0.5">${Number(m.prezzo) > 0 ? '€' + m.prezzo : 'Prezzo da definire'} · ${tipoBadge} · ${numFoto} foto — ${statoHtml}</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 self-end sm:self-center">

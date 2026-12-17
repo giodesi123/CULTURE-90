@@ -572,7 +572,6 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Recensioni storiche di Vinted (mostrate insieme a quelle approvate su Supabase)
     const RECENSIONI_FISSE = [
       {
         nome: 'Marco R.',
@@ -624,7 +623,6 @@
     }
 
     async function caricaRecensioni() {
-      // Mostra subito quelle fisse mentre carica da Supabase
       renderizzaRecensioni(RECENSIONI_FISSE);
 
       const { data, error } = await sb
@@ -688,7 +686,7 @@
 
       if (error) {
         fb.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-red-50 text-red-700 border border-red-200';
-        fb.innerText = 'Errore durante l\'invio. Riprova tra poco.';
+        fb.innerText = "Errore durante l'invio. Riprova tra poco.";
         fb.classList.remove('hidden');
         btn.disabled = false;
         btn.innerText = 'Invia recensione';
@@ -1068,18 +1066,22 @@
                 </span>
               ` : '')}
             </div>
+
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-neutral-400 mb-0.5 sm:mb-1">
               <span class="truncate pr-1">${codice}</span>
               <span class="${arrivo && Number(m.prezzo) <= 0 ? 'text-amber-700 text-[10px]' : 'text-black text-xs sm:text-sm'} font-bold shrink-0">${prezzoLabel}</span>
             </div>
+
             <h3 onclick="apriModale(${m.id})" class="cursor-pointer font-bold text-sm sm:text-lg text-[#111111] leading-snug mb-1 line-clamp-2 hover:underline">${m.titolo}</h3>
             <p class="hidden sm:block text-xs text-neutral-500 line-clamp-2 mb-4 flex-grow">${m.descrizione || ''}</p>
             <div class="flex-grow sm:hidden mb-2"></div>
+
             ${ctaCard}
           </article>
         `;
       }).join('');
     }
+
     caricaRecensioni();
     caricaMaglie();
   </script>

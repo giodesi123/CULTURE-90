@@ -270,16 +270,79 @@
             Chi ha già acquistato<span class="text-[#1DB954]">.</span>
           </h2>
         </div>
-        <a href="https://www.vinted.it/member/174769771-giodesii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-[#007782] bg-[#FAFAFA] px-4 py-2.5 rounded-full text-xs font-semibold text-[#111111] transition self-start sm:self-auto">
-          <span class="text-[#007782] font-black">V</span>
-          <span>Vedi tutte le recensioni su Vinted</span>
-          <span>↗</span>
-        </a>
+
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <button onclick="apriModaleRecensione()" class="inline-flex items-center gap-2 bg-[#1DB954] hover:bg-[#18a349] text-black px-4 py-2.5 rounded-full text-xs font-bold transition">
+            <span>+ Lascia una recensione</span>
+          </button>
+          <a href="https://www.vinted.it/member/174769771-giodesii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-[#007782] bg-[#FAFAFA] px-4 py-2.5 rounded-full text-xs font-semibold text-[#111111] transition">
+            <span class="text-[#007782] font-black">V</span>
+            <span>Tutte su Vinted</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
 
       <div id="griglia-recensioni" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"></div>
     </div>
   </section>
+
+  <!-- MODALE INVIA RECENSIONE -->
+  <div id="modale-recensione" onclick="chiudiModaleRecensione()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-xl shadow-2xl overflow-hidden">
+      <div class="border-b border-neutral-200 px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-mono-tech uppercase tracking-widest text-neutral-500">FEEDBACK CLIENTI</p>
+          <h3 class="text-lg font-black text-[#111111]">Lascia una recensione<span class="text-[#1DB954]">.</span></h3>
+        </div>
+        <button onclick="chiudiModaleRecensione()" class="w-8 h-8 flex items-center justify-center bg-neutral-100 hover:bg-black hover:text-white rounded-full text-sm font-bold transition">✕</button>
+      </div>
+
+      <form id="form-recensione" onsubmit="inviaRecensione(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mb-1.5">Valutazione</label>
+          <div id="selettore-stelle" class="flex items-center gap-1.5 text-2xl select-none">
+            <button type="button" onclick="impostaStelle(1)" class="stella-btn text-[#1DB954] transition hover:scale-110">★</button>
+            <button type="button" onclick="impostaStelle(2)" class="stella-btn text-[#1DB954] transition hover:scale-110">★</button>
+            <button type="button" onclick="impostaStelle(3)" class="stella-btn text-[#1DB954] transition hover:scale-110">★</button>
+            <button type="button" onclick="impostaStelle(4)" class="stella-btn text-[#1DB954] transition hover:scale-110">★</button>
+            <button type="button" onclick="impostaStelle(5)" class="stella-btn text-[#1DB954] transition hover:scale-110">★</button>
+          </div>
+          <input type="hidden" id="rec-stelle" value="5" />
+        </div>
+
+        <div>
+          <label for="rec-nome" class="block text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mb-1">Il tuo nome</label>
+          <input type="text" id="rec-nome" required maxlength="40" placeholder="es. Marco R." class="w-full border border-neutral-300 focus:border-black focus:outline-none rounded-lg px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="rec-canale" class="block text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mb-1">Dove hai acquistato?</label>
+          <select id="rec-canale" class="w-full border border-neutral-300 focus:border-black focus:outline-none rounded-lg px-3.5 py-2.5 text-sm bg-white">
+            <option value="Acquisto su Vinted">Vinted</option>
+            <option value="Acquisto su Instagram">Instagram</option>
+            <option value="Acquisto su WhatsApp">WhatsApp</option>
+            <option value="Acquisto diretto">Altro / Diretto</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rec-testo" class="block text-[11px] font-mono-tech uppercase tracking-wider text-neutral-500 mb-1">La tua recensione</label>
+          <textarea id="rec-testo" required rows="3" maxlength="350" placeholder="Com'è andata con la maglia, la spedizione e la comunicazione?" class="w-full border border-neutral-300 focus:border-black focus:outline-none rounded-lg px-3.5 py-2.5 text-sm resize-none"></textarea>
+        </div>
+
+        <p id="rec-feedback" class="hidden text-xs font-medium rounded-lg px-3 py-2"></p>
+
+        <button type="submit" id="btn-invia-recensione" class="w-full bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black font-bold text-sm py-3 rounded-lg transition">
+          Invia recensione
+        </button>
+
+        <p class="text-[11px] text-neutral-400 text-center">
+          La recensione verrà pubblicata dopo una rapida verifica.
+        </p>
+      </form>
+    </div>
+  </div>
 
   <!-- SEZIONE FAQ / COME FUNZIONA -->
   <section id="faq" class="scroll-mt-16 sm:scroll-mt-20 border-t border-neutral-200 bg-[#FAFAFA] py-14 sm:py-20 px-4 sm:px-10">
@@ -509,39 +572,139 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Recensioni mostrate nella sezione feedback (modificabili quando vuoi)
-    const RECENSIONI = [
+    // Recensioni storiche di Vinted (mostrate insieme a quelle approvate su Supabase)
+    const RECENSIONI_FISSE = [
       {
         nome: 'Marco R.',
         canale: 'Acquisto verificato su Vinted',
+        stelle: 5,
         testo: 'Maglia perfetta, esattamente come in foto e spedita in meno di 24 ore. Venditore super chiaro e disponibile per le misure.'
       },
       {
         nome: 'Luca B.',
         canale: 'Acquisto verificato su Vinted',
+        stelle: 5,
         testo: 'Ottima comunicazione, imballaggio curato e trasparenza totale sui dettagli del capo. Consigliatissimo per gli appassionati.'
       },
       {
         nome: 'Davide F.',
         canale: 'Acquisto verificato su Vinted',
+        stelle: 5,
         testo: 'Spedizione veloce e maglia in condizioni top. Ho apprezzato molto la chiarezza nel descrivere ogni dettaglio prima dell’acquisto.'
       }
     ];
 
-    function renderizzaRecensioni() {
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+
+    function renderizzaRecensioni(lista) {
       const griglia = document.getElementById('griglia-recensioni');
-      griglia.innerHTML = RECENSIONI.map(r => `
-        <div class="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <div class="text-[#1DB954] text-sm tracking-widest">★★★★★</div>
-            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">"${r.testo}"</p>
+      griglia.innerHTML = lista.map(r => {
+        const stelleNum = Math.min(5, Math.max(1, Number(r.stelle) || 5));
+        const stelleTxt = '★'.repeat(stelleNum) + '☆'.repeat(5 - stelleNum);
+        return `
+          <div class="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="text-[#1DB954] text-sm tracking-widest">${stelleTxt}</div>
+              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">"${escapeHtml(r.testo)}"</p>
+            </div>
+            <div class="pt-3 border-t border-neutral-200 flex items-center justify-between text-[11px] font-mono-tech gap-2">
+              <span class="font-bold text-[#111111] truncate">${escapeHtml(r.nome)}</span>
+              <span class="text-neutral-400 shrink-0">${escapeHtml(r.canale || 'Acquisto verificato')}</span>
+            </div>
           </div>
-          <div class="pt-3 border-t border-neutral-200 flex items-center justify-between text-[11px] font-mono-tech">
-            <span class="font-bold text-[#111111]">${r.nome}</span>
-            <span class="text-neutral-400">${r.canale}</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    async function caricaRecensioni() {
+      // Mostra subito quelle fisse mentre carica da Supabase
+      renderizzaRecensioni(RECENSIONI_FISSE);
+
+      const { data, error } = await sb
+        .from('recensioni')
+        .select('nome, canale, stelle, testo, created_at')
+        .eq('approvata', true)
+        .order('created_at', { ascending: false });
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        renderizzaRecensioni([...data, ...RECENSIONI_FISSE]);
+      }
+    }
+
+    function apriModaleRecensione() {
+      document.getElementById('form-recensione').reset();
+      impostaStelle(5);
+      const fb = document.getElementById('rec-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('btn-invia-recensione').disabled = false;
+      document.getElementById('btn-invia-recensione').innerText = 'Invia recensione';
+      document.getElementById('modale-recensione').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function chiudiModaleRecensione() {
+      document.getElementById('modale-recensione').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function impostaStelle(n) {
+      document.getElementById('rec-stelle').value = n;
+      document.querySelectorAll('.stella-btn').forEach((btn, idx) => {
+        if (idx < n) {
+          btn.classList.add('text-[#1DB954]');
+          btn.classList.remove('text-neutral-300');
+        } else {
+          btn.classList.remove('text-[#1DB954]');
+          btn.classList.add('text-neutral-300');
+        }
+      });
+    }
+
+    async function inviaRecensione(e) {
+      e.preventDefault();
+      const nome = document.getElementById('rec-nome').value.trim();
+      const canale = document.getElementById('rec-canale').value;
+      const stelle = Number(document.getElementById('rec-stelle').value) || 5;
+      const testo = document.getElementById('rec-testo').value.trim();
+      const btn = document.getElementById('btn-invia-recensione');
+      const fb = document.getElementById('rec-feedback');
+
+      if (!nome || !testo) return;
+
+      btn.disabled = true;
+      btn.innerText = 'Invio in corso...';
+      fb.classList.add('hidden');
+
+      const { error } = await sb
+        .from('recensioni')
+        .insert([{ nome, canale, stelle, testo, approvata: false }]);
+
+      if (error) {
+        fb.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-red-50 text-red-700 border border-red-200';
+        fb.innerText = 'Errore durante l\'invio. Riprova tra poco.';
+        fb.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerText = 'Invia recensione';
+        return;
+      }
+
+      fb.className = 'text-xs font-medium rounded-lg px-3 py-2 bg-[#1DB954]/15 text-[#15803d] border border-[#1DB954]/30';
+      fb.innerText = 'Grazie! Recensione inviata con successo: sarà visibile appena approvata.';
+      fb.classList.remove('hidden');
+      document.getElementById('form-recensione').reset();
+      impostaStelle(5);
+      btn.innerText = 'Inviata ✓';
+
+      setTimeout(() => {
+        chiudiModaleRecensione();
+      }, 2200);
     }
 
     function inviaRichiestaMaglia(e) {
@@ -815,7 +978,6 @@
       let filtrate = tutteLeMaglie.filter(m => {
         const arrivo = isInArrivo(m);
         const matchTaglia = filtroTaglia === 'Tutte' || m.taglia === filtroTaglia;
-        // FIX: "Solo disponibili" esclude sia le vendute che quelle in arrivo
         const matchStato = !soloDisponibili || (!m.venduta && !arrivo);
         const replica = isReplica(m);
         const matchTipo = filtroTipo === 'TUTTI' || (filtroTipo === 'REPLICA' && replica) || (filtroTipo === 'ORIGINALE' && !replica);
@@ -906,23 +1068,19 @@
                 </span>
               ` : '')}
             </div>
-
             <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-neutral-400 mb-0.5 sm:mb-1">
               <span class="truncate pr-1">${codice}</span>
               <span class="${arrivo && Number(m.prezzo) <= 0 ? 'text-amber-700 text-[10px]' : 'text-black text-xs sm:text-sm'} font-bold shrink-0">${prezzoLabel}</span>
             </div>
-
             <h3 onclick="apriModale(${m.id})" class="cursor-pointer font-bold text-sm sm:text-lg text-[#111111] leading-snug mb-1 line-clamp-2 hover:underline">${m.titolo}</h3>
             <p class="hidden sm:block text-xs text-neutral-500 line-clamp-2 mb-4 flex-grow">${m.descrizione || ''}</p>
             <div class="flex-grow sm:hidden mb-2"></div>
-
             ${ctaCard}
           </article>
         `;
       }).join('');
     }
-
-    renderizzaRecensioni();
+    caricaRecensioni();
     caricaMaglie();
   </script>
 </body>

@@ -571,7 +571,27 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Recensioni mostrate nella sezione feedback (modificabili quando vuoi)
+    const VINTED_PROFILE_URL = 'https://www.vinted.it/member/174769771-giodesii';
+    const WHATSAPP_NUMBER = '393518734910';
+
+    function normalizzaLinkVinted(raw) {
+      if (!raw) return null;
+      const val = String(raw).trim();
+      if (!val || val.toUpperCase() === 'IN_ARRIVO') return null;
+
+      const conProtocollo = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+      try {
+        const url = new URL(conProtocollo);
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+        if (!/vinted\./i.test(url.hostname)) return null;
+        return url.toString();
+      } catch {
+        return null;
+      }
+    }
+
+    const SVG_WHATSAPP_SM = `<svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>`;
+
     const RECENSIONI = [
       {
         nome: 'Marco R.',
@@ -612,7 +632,7 @@
       const taglia = document.getElementById('req-taglia').value;
       const tipo = document.getElementById('req-tipo').value;
       const msg = encodeURIComponent(`Ciao CULTURE 90! Sto cercando questa maglia:\n• Modello: ${squadra}\n• Taglia: ${taglia}\n• Preferenza: ${tipo}\nRiuscite a trovarla?`);
-      window.open(`https://wa.me/393518734910?text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
     }
 
     let tutteLeMaglie = [];
@@ -627,7 +647,7 @@
     let idMagliaModale = null;
 
     function isInArrivo(m) {
-      return !m.venduta && (!m.link_vinted || m.link_vinted === 'IN_ARRIVO');
+      return !m.venduta && (!m.link_vinted || String(m.link_vinted).trim().toUpperCase() === 'IN_ARRIVO');
     }
 
     function isReplica(m) {
@@ -794,6 +814,7 @@
 
       const arrivo = isInArrivo(m);
       const replica = isReplica(m);
+      const linkVintedValido = normalizzaLinkVinted(m.link_vinted);
       idMagliaModale = m.id;
       fotoModaleCorrenti = (Array.isArray(m.immagini) && m.immagini.length > 0) ? m.immagini : [m.immagine_url];
       indiceFotoModale = 0;
@@ -829,7 +850,7 @@
           ? `Ciao! Vorrei informazioni o prenotare la maglia in arrivo "${m.titolo}" (${codiceTesto}, taglia ${m.taglia}).`
           : `Ciao! Vorrei info sulla maglia "${m.titolo}" (${codiceTesto}, taglia ${m.taglia}).`
       );
-      const linkWa = `https://wa.me/393518734910?text=${msgWa}`;
+      const linkWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgWa}`;
 
       if (m.venduta) {
         statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-neutral-200 text-neutral-600 font-bold';
@@ -843,21 +864,32 @@
             In arrivo in archivio
           </button>
           <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-semibold text-center transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            ${SVG_WHATSAPP_SM}
             <span>Prenota / Chiedi su WhatsApp</span>
+          </a>
+        `;
+      } else if (linkVintedValido) {
+        statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-[#1DB954]/15 text-[#15803d] font-bold';
+        statoEl.innerText = 'DISPONIBILE';
+        ctaEl.innerHTML = `
+          <a href="${linkVintedValido}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition flex items-center justify-center gap-2">
+            <span>Acquista su Vinted</span>
+            <span>↗</span>
+          </a>
+          <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-semibold text-center transition flex items-center justify-center gap-2">
+            ${SVG_WHATSAPP_SM}
+            <span>Chiedi su WhatsApp</span>
           </a>
         `;
       } else {
         statoEl.className = 'text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-[#1DB954]/15 text-[#15803d] font-bold';
         statoEl.innerText = 'DISPONIBILE';
         ctaEl.innerHTML = `
-          <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition flex items-center justify-center gap-2">
-            <span>Acquista su Vinted</span>
-            <span>↗</span>
+          <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition flex items-center justify-center gap-2">
+            <span>Prenota / Chiedi link su WhatsApp ↗</span>
           </a>
-          <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-semibold text-center transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>Chiedi su WhatsApp</span>
+          <a href="${VINTED_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#007782] bg-white text-[#111111] text-xs font-semibold text-center transition flex items-center justify-center gap-2">
+            <span>Vai al profilo Vinted ↗</span>
           </a>
         `;
       }
@@ -909,11 +941,15 @@
         const numFoto = (Array.isArray(m.immagini) && m.immagini.length > 1) ? m.immagini.length : 0;
         const arrivo = isInArrivo(m);
         const replica = isReplica(m);
+        const linkVintedValido = normalizzaLinkVinted(m.link_vinted);
         const prezzoLabel = Number(m.prezzo) > 0 ? `€${Number(m.prezzo).toFixed(2)}` : (arrivo ? 'PROSSIMAMENTE' : '€0.00');
 
+        const msgWaCard = encodeURIComponent(`Ciao! Vorrei il link Vinted o info per la maglia "${m.titolo}" (${codice}, taglia ${m.taglia}).`);
+        const linkWaCard = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgWaCard}`;
+
         let ctaCard = `
-          <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
-            <span>Acquista su Vinted</span>
+          <a href="${linkWaCard}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+            <span>Chiedi su WhatsApp</span>
             <span>↗</span>
           </a>
         `;
@@ -929,6 +965,13 @@
             <button onclick="apriModale(${m.id})" class="w-full py-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-mono-tech font-bold uppercase tracking-wider text-center transition">
               In arrivo
             </button>
+          `;
+        } else if (linkVintedValido) {
+          ctaCard = `
+            <a href="${linkVintedValido}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-[#111111] hover:bg-[#1DB954] text-white hover:text-black text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+              <span>Acquista su Vinted</span>
+              <span>↗</span>
+            </a>
           `;
         }
 
@@ -990,11 +1033,11 @@
   <script>
     function escapeHtmlRec(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function apriModaleRecensione() {

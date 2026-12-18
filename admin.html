@@ -241,7 +241,12 @@
         btnRep.className = 'flex-1 px-3 py-2 rounded text-xs font-mono-tech font-bold uppercase border border-neutral-300 bg-white text-neutral-600 hover:border-black transition';
       }
     }
-
+    function normalizzaLinkVintedAdmin(raw) {
+  if (!raw) return 'IN_ARRIVO';
+  const val = String(raw).trim();
+  if (!val || val.toUpperCase() === 'IN_ARRIVO') return 'IN_ARRIVO';
+  return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+}
     function setModalitaInArrivo(val) {
       isInArrivo = val;
       const btnDisp = document.getElementById('btn-mode-disp');
@@ -395,7 +400,7 @@
       status.innerText = 'Salvataggio nel database...';
 
       const prezzoVal = parseFloat(document.getElementById('prezzo').value);
-      const linkVal = isInArrivo ? 'IN_ARRIVO' : document.getElementById('link_vinted').value;
+      const linkVal = isInArrivo ? 'IN_ARRIVO' : normalizzaLinkVintedAdmin(document.getElementById('link_vinted').value);
       const codiceBase = document.getElementById('codice').value.trim();
       const codiceFinale = `${codiceBase} · ${tipoMaglia}`;
 

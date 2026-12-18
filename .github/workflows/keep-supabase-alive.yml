@@ -1,0 +1,15 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 9 */3 * *' # Esegue il ping ogni 3 giorni alle 09:00 UTC
+  workflow_dispatch: # Ti permette di lanciarlo a mano per testarlo
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase maglie table
+        run: |
+          curl -sf "https://haqifjdaaaxfshpzfivk.supabase.co/rest/v1/maglie?select=id&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8"

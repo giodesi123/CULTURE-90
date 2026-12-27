@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Storie — CULTURE 90 Archive</title>
-  <meta name="description" content="Le storie dietro le maglie da calcio più iconiche degli anni '80, '90 e 2000. Scopri il contesto, i dettagli cult e i pezzi disponibili." />
+  <meta name="description" content="Le storie dietro le maglie da calcio più iconiche degli anni '80, '90 e 2000. Scopri partite, tabellini, dettagli cult e pezzi disponibili." />
   <link rel="icon" type="image/png" href="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -53,7 +54,7 @@
         Le storie<span class="text-[#1DB954]">.</span>
       </h1>
       <p class="mt-3 text-sm sm:text-base text-neutral-600 max-w-xl">
-        Dietro ogni colletto, sponsor e numero c'è una stagione indimenticabile. Leggi il racconto dei pezzi più iconici e scopri se sono disponibili o prenotabili in archivio.
+        Dietro ogni colletto, sponsor e numero ci sono tabellini, notti europee e stagioni indimenticabili. Scopri le chicche storiche di ogni pezzo.
       </p>
     </div>
 
@@ -62,7 +63,7 @@
       <!-- 1. Francia 2006 Zidane -->
       <article class="group flex flex-col bg-white border border-neutral-200 rounded-xl overflow-hidden hover:border-black transition">
         <a href="/storie/francia-2006-zidane.html" class="aspect-[4/3] bg-neutral-100 overflow-hidden block">
-          <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Francia 2006 Zidane" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <img data-slug="francia-2006-zidane" src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Francia 2006 Zidane" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
         </a>
         <div class="p-5 flex flex-col flex-grow space-y-3">
           <span class="text-[10px] font-mono-tech uppercase tracking-widest text-[#15803d] font-bold">MONDIALI 2006</span>
@@ -70,7 +71,7 @@
             <a href="/storie/francia-2006-zidane.html" class="hover:underline">Francia 2006 #10 Zidane: l'ultimo ballo a Berlino</a>
           </h2>
           <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-grow">
-            Il rigore a cucchiaio contro Buffon, l'espulsione ai supplementari e la maglia Adidas Teamgeist più iconica degli anni 2000.
+            Il cucchiaio su traversa al 7', il pari di Materazzi, il rosso ai supplementari e i rigori decisivi della finale mondiale del 9 luglio 2006.
           </p>
           <a href="/storie/francia-2006-zidane.html" class="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] group-hover:text-[#15803d] transition">
             <span>Leggi la storia</span>
@@ -82,7 +83,7 @@
       <!-- 2. Napoli 1987/88 Maradona -->
       <article class="group flex flex-col bg-white border border-neutral-200 rounded-xl overflow-hidden hover:border-black transition">
         <a href="/storie/napoli-1987-88.html" class="aspect-[4/3] bg-neutral-100 overflow-hidden block">
-          <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Napoli 1987/88 Maradona" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <img data-slug="napoli-1987-88" src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Napoli 1987/88 Maradona" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
         </a>
         <div class="p-5 flex flex-col flex-grow space-y-3">
           <span class="text-[10px] font-mono-tech uppercase tracking-widest text-[#15803d] font-bold">SERIE A 1987/88</span>
@@ -90,7 +91,7 @@
             <a href="/storie/napoli-1987-88.html" class="hover:underline">Napoli 1987/88 #10: il primo Scudetto sul petto</a>
           </h2>
           <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-grow">
-            Azzurro puro, sponsor Buitoni, Scudetto tricolore e coccarda della Coppa Italia nell'era indimenticabile di Diego Armando Maradona.
+            Il trio Ma-Gi-Ca, Maradona capocannoniere con 15 reti, la corsa scudetto con il Milan di Sacchi e la doppia toppa tricolore firmata Ennerre.
           </p>
           <a href="/storie/napoli-1987-88.html" class="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] group-hover:text-[#15803d] transition">
             <span>Leggi la storia</span>
@@ -102,7 +103,7 @@
       <!-- 3. Manchester United 2008/09 Away L/S Finale Roma -->
       <article class="group flex flex-col bg-white border border-neutral-200 rounded-xl overflow-hidden hover:border-black transition">
         <a href="/storie/manchester-united-2008-09-roma.html" class="aspect-[4/3] bg-neutral-100 overflow-hidden block">
-          <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Manchester United 2008/09 Away L/S Finale Roma" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <img data-slug="manchester-united-2008-09-roma" src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Manchester United 2008/09 Away L/S Finale Roma" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
         </a>
         <div class="p-5 flex flex-col flex-grow space-y-3">
           <span class="text-[10px] font-mono-tech uppercase tracking-widest text-[#15803d] font-bold">FINAL ROMA 2009</span>
@@ -110,7 +111,7 @@
             <a href="/storie/manchester-united-2008-09-roma.html" class="hover:underline">Manchester United 2008/09 Away L/S: CR7 a Roma</a>
           </h2>
           <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-grow">
-            Modello NikeFIT a maniche lunghe, sponsor AIG e ricamo celebrativo della finale di Champions League all'Olimpico di Roma.
+            Il tabellino della notte dell'Olimpico (Barcellona–United 2-0), i gol di Eto'o e Messi, il ricamo celebrativo e l'ultima europea di CR7.
           </p>
           <a href="/storie/manchester-united-2008-09-roma.html" class="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] group-hover:text-[#15803d] transition">
             <span>Leggi la storia</span>
@@ -134,5 +135,29 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function sincronizzaCopertine() {
+      const { data, error } = await sb
+        .from('maglie')
+        .select('slug_storia, immagine_url')
+        .not('slug_storia', 'is', null);
+
+      if (error || !Array.isArray(data)) return;
+
+      data.forEach(m => {
+        if (!m.slug_storia || !m.immagine_url) return;
+        const slug = String(m.slug_storia).trim();
+        const img = document.querySelector(`img[data-slug="${slug}"]`);
+        if (img) img.src = m.immagine_url;
+      });
+    }
+
+    sincronizzaCopertine();
+  </script>
 </body>
 </html>

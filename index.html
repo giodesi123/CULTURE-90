@@ -65,12 +65,13 @@
         <a href="#archivio" class="flex items-center gap-1.5 text-[#111111]">
           Catalogo <span class="w-1.5 h-1.5 rounded-full bg-[#1DB954]"></span>
         </a>
+        <a href="/storie/index.html" class="text-neutral-600 hover:text-black transition">Storie</a>
         <a href="#recensioni" class="hidden sm:inline text-neutral-600 hover:text-black transition">Recensioni</a>
         <a href="#faq" class="hidden sm:inline text-neutral-600 hover:text-black transition">FAQ</a>
         <a href="#contatti" class="text-neutral-600 hover:text-black transition">Contatti</a>
         <a href="https://www.instagram.com/culture90.football/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-neutral-300 bg-white rounded-full px-3 py-1.5 text-xs font-semibold text-[#111111] hover:border-black transition" title="Instagram @culture90.football">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-          <span>Instagram</span>
+          <span class="hidden sm:inline">Instagram</span>
         </a>
       </nav>
     </div>
@@ -99,6 +100,10 @@
           <a href="#archivio" class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3 bg-[#1DB954] hover:bg-[#18a349] text-black font-bold text-sm px-6 py-3.5 sm:py-4 rounded-lg transition">
             <span>Scopri le maglie disponibili</span>
             <span>↓</span>
+          </a>
+          <a href="/storie/index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-black bg-white text-[#111111] font-bold text-sm px-6 py-3.5 sm:py-4 rounded-lg transition">
+            <span>Leggi le storie</span>
+            <span>→</span>
           </a>
         </div>
 
@@ -515,8 +520,14 @@
             <h3 id="modale-titolo" class="text-xl sm:text-2xl font-extrabold text-[#111111] leading-tight"></h3>
             <p id="modale-descrizione" class="text-xs sm:text-sm text-neutral-600 leading-relaxed whitespace-pre-line"></p>
 
+            <!-- LINK ALLA STORIA (visibile solo se slug_storia è compilato su Supabase) -->
+            <a id="modale-storia-link" href="#" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-[#15803d] hover:text-black bg-[#1DB954]/10 hover:bg-[#1DB954]/20 px-3 py-2 rounded-lg transition">
+              <span>📖 Leggi la storia di questa maglia</span>
+              <span>→</span>
+            </a>
+
             <!-- Pulsante Guida Taglie -->
-            <button type="button" onclick="toggleGuidaTaglie()" class="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-neutral-600 hover:text-black underline underline-offset-4 pt-1">
+            <button type="button" onclick="toggleGuidaTaglie()" class="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-neutral-600 hover:text-black underline underline-offset-4 pt-1 block">
               <span>📏 Guida alle taglie e vestibilità</span>
             </button>
 
@@ -556,8 +567,9 @@
   <footer class="border-t border-neutral-200 bg-[#FAFAFA] py-8 sm:py-10 px-4 sm:px-10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] sm:text-xs font-mono-tech text-neutral-500">
       <div>CULTURE 90 — ARCHIVE © 2026</div>
-      <div class="flex gap-6">
+      <div class="flex flex-wrap justify-center gap-6">
         <a href="#archivio" class="hover:text-black">CATALOGO</a>
+        <a href="/storie/index.html" class="hover:text-black">STORIE</a>
         <a href="#recensioni" class="hover:text-black">RECENSIONI</a>
         <a href="#faq" class="hover:text-black">FAQ</a>
         <a href="#contatti" class="hover:text-black">CONTATTI</a>
@@ -831,6 +843,16 @@
       document.getElementById('modale-prezzo').innerText = Number(m.prezzo) > 0 ? `€${Number(m.prezzo).toFixed(2)}` : '';
       document.getElementById('modale-titolo').innerText = m.titolo;
       document.getElementById('modale-descrizione').innerText = m.descrizione || 'Maglia selezionata e controllata nei dettagli.';
+
+      // Gestione link alla storia (colonna opzionale slug_storia su Supabase)
+      const storiaLinkEl = document.getElementById('modale-storia-link');
+      const slugStoria = m.slug_storia ? String(m.slug_storia).trim().replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '') : '';
+      if (slugStoria) {
+        storiaLinkEl.href = `/storie/${encodeURIComponent(slugStoria)}.html`;
+        storiaLinkEl.classList.remove('hidden');
+      } else {
+        storiaLinkEl.classList.add('hidden');
+      }
 
       const tipoEl = document.getElementById('modale-tipo');
       if (replica) {

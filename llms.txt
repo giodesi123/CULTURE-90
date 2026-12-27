@@ -1,0 +1,23 @@
+# CULTURE 90 — Football Shirt Archive
+
+> Archivio e store online di maglie da calcio originali d'epoca e repliche vintage selezionate. Ogni pezzo è indicato chiaramente nella scheda prodotto.
+
+## Informazioni principali
+- **Brand:** CULTURE 90 (@culture90.football)
+- **Sito web:** https://culture90.vercel.app/
+- **Tipologia prodotti:** Maglie da calcio originali vintage e repliche vintage (sempre distinte e segnalate tramite badge nella scheda prodotto).
+- **Spedizione:** Spedizione tracciata entro 48 ore lavorative.
+- **Acquisti e pagamenti:** Tramite Vinted con protezione acquisti integrata oppure richiesta diretta su WhatsApp per i pezzi in arrivo e ordini multipli.
+- **Richieste su misura:** Possibilità di richiedere squadre, annate o giocatori specifici tramite il modulo sul sito collegato a WhatsApp.
+
+## Link ufficiali e canali
+- [Catalogo principale](https://culture90.vercel.app/#archivio): Griglia delle maglie disponibili, in arrivo e vendute, filtrabili per taglia (S, M, L, XL), tipologia (Originale / Replica Vintage) e ricerca testuale.
+- [Recensioni clienti](https://culture90.vercel.app/#recensioni): Feedback verificati da Vinted e dal sito.
+- [FAQ e come funziona](https://culture90.vercel.app/#faq): Differenza tra Originali e Repliche Vintage, spedizioni, sconti su acquisti multipli e pagamenti.
+- [Profilo Vinted](https://www.vinted.it/member/174769771-giodesii): Negozio principale per acquistare i capi disponibili con spedizione tracciata.
+- [Instagram](https://www.instagram.com/culture90.football/): Aggiornamenti sui nuovi arrivi e contenuti della pagina.
+- [WhatsApp](https://wa.me/393518734910): Contatto diretto (+39 351 873 4910) per info, foto aggiuntive o richieste di maglie specifiche.
+
+## Risorse tecniche
+- [Sitemap XML](https://culture90.vercel.app/sitemap.xml)
+- [Robots.txt](https://culture90.vercel.app/robots.txt)

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CAMBIA QUESTO PER OGNI STORIA -->
+  <title>La storia della maglia Italia 1998 — CULTURE 90</title>
+  <meta name="description" content="Scopri la storia e i dettagli iconici della maglia da calcio Italia 1998." />
+  <meta property="og:title" content="La storia della maglia Italia 1998 — CULTURE 90" />
+  <meta property="og:description" content="Scopri la storia e i dettagli iconici della maglia da calcio Italia 1998." />
+  <meta property="og:image" content="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111111; }
+    .font-mono-tech { font-family: 'Space Mono', monospace; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1DB954] selection:text-white">
+
+  <header class="border-b border-neutral-200 bg-[#FAFAFA]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <a href="/index.html" class="leading-none tracking-tighter font-black text-xl sm:text-2xl text-[#111111] uppercase">
+        culture<sup class="text-[10px] sm:text-xs font-normal ml-0.5">®</sup><br>90
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium">
+        <a href="/storie/index.html" class="text-neutral-600 hover:text-black transition">← Tutte le storie</a>
+        <a href="/index.html#archivio" class="bg-[#111111] text-white px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-[#1DB954] hover:text-black transition">Catalogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-10 py-10 sm:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- ARTICOLO -->
+      <article class="lg:col-span-7 space-y-6">
+        <div class="space-y-3">
+          <span class="inline-flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-widest text-[#15803d] font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span>
+            STAGIONE 1998
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05] text-[#111111]">
+            Titolo della storia della maglia.
+          </h1>
+          <p class="text-sm sm:text-lg text-neutral-600 leading-relaxed">
+            Sottotitolo breve che apre il racconto e cattura subito chi ama il calcio anni '90 e 2000.
+          </p>
+        </div>
+
+        <div class="aspect-[4/3] bg-neutral-200 rounded-xl overflow-hidden">
+          <img src="https://haqifjdaaaxfshpzfivk.supabase.co/storage/v1/object/public/foto-maglie/matchday-hero.png" alt="Maglia storica" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="space-y-5 text-sm sm:text-base text-neutral-700 leading-relaxed">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#111111] mb-2">Il contesto</h2>
+            <p>Racconta che stagione era, chi allenava la squadra e perché quell'annata è rimasta nella memoria dei tifosi.</p>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#111111] mb-2">Il dettaglio iconico</h2>
+            <p>Descrivi il colletto, lo sponsor, il tessuto, i numeri sulla schiena o la partita simbolo in cui questa maglia ha brillato.</p>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#111111] mb-2">Perché resta un pezzo cult</h2>
+            <p>Chiudi spiegando perché ancora oggi collezionisti e appassionati la cercano e cosa rappresenta nella cultura calcistica.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BOX ACQUISTO / PRENOTAZIONE (aggiornato in automatico da Supabase) -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28">
+        <div id="box-prodotto" class="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <p class="text-[10px] font-mono-tech uppercase tracking-widest text-neutral-400">DISPONIBILITÀ IN ARCHIVIO</p>
+          <p class="text-sm text-neutral-500">Controllo disponibilità...</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://haqifjdaaaxfshpzfivk.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhcWlmamRhYWF4ZnNocHpmaXZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODM0MDIsImV4cCI6MjExMjg1OTQwMn0.s9rM7HVHfx924jk5G7X6T3Z68j8mgF0ImE3KCshAOe8';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const WHATSAPP_NUMBER = '393518734910';
+
+    // IMPOSTA QUESTI 2 VALORI PER OGNI STORIA
+    const SLUG_STORIA = 'template'; // deve coincidere con la colonna slug_storia su Supabase
+    const NOME_MAGLIA_FALLBACK = 'Italia 1998';
+
+    async function caricaProdottoCollegato() {
+      const box = document.getElementById('box-prodotto');
+      const { data } = await sb
+        .from('maglie')
+        .select('*')
+        .eq('slug_storia', SLUG_STORIA)
+        .limit(1);
+
+      const m = data && data[0];
+
+      // CASO 1: Maglia NON presente o già VENDUTA -> invito alla prenotazione su WhatsApp
+      if (!m || m.venduta) {
+        const msg = encodeURIComponent(`Ciao CULTURE 90! Ho letto la storia della maglia "${NOME_MAGLIA_FALLBACK}" e vorrei richiederne la prenotazione / sapere se torna disponibile.`);
+        box.innerHTML = `
+          <span class="inline-block text-[10px] font-mono-tech uppercase tracking-widest px-2.5 py-1 rounded bg-neutral-100 text-neutral-700 font-bold">
+            ${m && m.venduta ? 'GIÀ VENDUTA' : 'NON IN ARCHIVIO ORA'}
+          </span>
+          <h3 class="text-xl font-black text-[#111111]">Ti piacerebbe averla?</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Questo pezzo al momento non è disponibile, ma puoi richiederne la prenotazione: ti avvisiamo su WhatsApp appena la ritroviamo.
+          </p>
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition block">
+            Richiedi prenotazione su WhatsApp ↗
+          </a>
+        `;
+        return;
+      }
+
+      // CASO 2: Maglia IN ARRIVO
+      const inArrivo = !m.link_vinted || String(m.link_vinted).trim().toUpperCase() === 'IN_ARRIVO';
+      const prezzo = Number(m.prezzo) > 0 ? `€${Number(m.prezzo).toFixed(2)}` : 'PROSSIMAMENTE';
+      const msgWa = encodeURIComponent(`Ciao CULTURE 90! Ho letto la storia di "${m.titolo}" (taglia ${m.taglia}) e vorrei ${inArrivo ? 'prenotarla' : 'informazioni'}.`);
+
+      if (inArrivo) {
+        box.innerHTML = `
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100">
+            <img src="${m.immagine_url}" alt="${m.titolo}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">IN ARRIVO</span>
+            <span class="text-sm font-black">${prezzo}</span>
+          </div>
+          <h3 class="text-lg font-black text-[#111111] leading-snug">${m.titolo}</h3>
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msgWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition block">
+            Prenota su WhatsApp ↗
+          </a>
+        `;
+        return;
+      }
+
+      // CASO 3: Maglia DISPONIBILE
+      box.innerHTML = `
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100">
+          <img src="${m.immagine_url}" alt="${m.titolo}" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono-tech uppercase tracking-widest px-2 py-0.5 rounded bg-[#1DB954]/15 text-[#15803d] font-bold">DISPONIBILE · TAGLIA ${m.taglia}</span>
+          <span class="text-lg font-black">${prezzo}</span>
+        </div>
+        <h3 class="text-lg font-black text-[#111111] leading-snug">${m.titolo}</h3>
+        <a href="${m.link_vinted}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-[#1DB954] hover:bg-[#18a349] text-black text-sm font-bold text-center transition block">
+          Acquista su Vinted ↗
+        </a>
+        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msgWa}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg border border-neutral-300 hover:border-[#25D366] bg-white text-[#111111] text-xs font-semibold text-center transition block">
+          Chiedi su WhatsApp
+        </a>
+      `;
+    }
+
+    caricaProdottoCollegato();
+  </script>
+</body>
+</html>
